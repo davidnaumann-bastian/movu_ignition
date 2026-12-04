@@ -32,7 +32,6 @@ class MovuEquipmentClientTests(unittest.TestCase):
 
 	def test_health(self):
 		self.assert_status("health", self.movu_client.get_health(), 200)
-		assert True is False
 
 	def test_load_entry_selection(self):
 		self.assert_status(
