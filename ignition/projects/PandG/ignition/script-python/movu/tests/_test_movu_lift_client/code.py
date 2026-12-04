@@ -67,7 +67,7 @@ def main():
 		200
 	)
 
-	print("All 11 Mockoon endpoint checks passed.")
+	print("All 11 lift endpoint checks passed.")
 
 
 if __name__ == "__main__":

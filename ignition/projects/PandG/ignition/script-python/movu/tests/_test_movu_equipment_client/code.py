@@ -75,7 +75,7 @@ def main():
 	_assert_status("cancel task", movu_client.cancel_task("Task123"), 200)
 	_assert_status("get task", movu_client.get_task_data("Task123"), 200)
 
-	print("All 13 Mockoon endpoint checks passed.")
+	print("All 13 equipment endpoint checks passed.")
 
 
 if __name__ == "__main__":
