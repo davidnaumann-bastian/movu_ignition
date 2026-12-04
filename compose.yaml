@@ -4,6 +4,9 @@ services:
     container_name: pandg-ignition
     environment:
       ACCEPT_IGNITION_EULA: "Y"
+      GATEWAY_ADMIN_USERNAME: ${IGNITION_USERNAME:?Set IGNITION_USERNAME in .env}
+      GATEWAY_ADMIN_PASSWORD: ${IGNITION_PASSWORD:?Set IGNITION_PASSWORD in .env}
+      IGNITION_EDITION: "standard"
     ports:
       - "2000:8088"
       - "2001:8043"

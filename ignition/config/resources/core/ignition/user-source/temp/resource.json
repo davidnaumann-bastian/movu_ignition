@@ -1,0 +1,19 @@
+{
+  "scope": "A",
+  "description": "Temporary user source profile created during password reset",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "config.json",
+    "users.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "system-init",
+      "timestamp": "2026-12-04T19:59:47Z"
+    },
+    "uuid": "a9f35dac-e3ab-417a-afa0-caf50f892427",
+    "lastModificationSignature": "9edd27db5623ad4a4c206da839cc0701c46780b1cf3c08388d5cbb69a5248433"
+  }
+}
