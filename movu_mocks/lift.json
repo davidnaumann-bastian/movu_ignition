@@ -1,0 +1,1588 @@
+{
+  "uuid": "5be8eb67-95c7-4a8a-a0d1-2ac800e0addc",
+  "lastMigration": 33,
+  "name": "Bastian Movu Lift",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [
+    {
+      "uuid": "7d486940-b14c-459c-bc36-cc3db37a0e94",
+      "name": "Checkpoint",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "b27f2e4e-4c3e-4e27-8f74-5e5cf2a27ed5"
+        },
+        {
+          "type": "route",
+          "uuid": "7f3404bf-8cd6-4ff8-bd59-920fca163064"
+        },
+        {
+          "type": "route",
+          "uuid": "2663fe6d-f5d1-4c9f-9a88-70b1d4ebf986"
+        }
+      ]
+    },
+    {
+      "uuid": "30f36041-49f7-44ef-950c-1193094f04ec",
+      "name": "Health",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "55e5615e-d01f-4e39-8d36-2b25b010746d"
+        }
+      ]
+    },
+    {
+      "uuid": "f3e2f22e-c4bd-41a7-8e75-c2efae60ea44",
+      "name": "Operations",
+      "children": [
+        {
+          "type": "route",
+          "uuid": "0a748b89-dafb-420e-8e5a-0e73b988e022"
+        },
+        {
+          "type": "route",
+          "uuid": "a6aaeb0b-0c01-4475-a388-d63d2d001048"
+        },
+        {
+          "type": "route",
+          "uuid": "50f3ae14-1f6d-4ded-b3ee-30c12178119a"
+        },
+        {
+          "type": "route",
+          "uuid": "d84f930a-85ad-4e28-a750-e27007ad21d9"
+        },
+        {
+          "type": "route",
+          "uuid": "21b7ef05-be45-4316-97ae-fb8a86f56630"
+        },
+        {
+          "type": "route",
+          "uuid": "f3e0928c-3160-4da7-88ae-f7382a0046c2"
+        },
+        {
+          "type": "route",
+          "uuid": "1c979a6a-c16a-413a-bb2c-34da8dbe6a69"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "uuid": "b27f2e4e-4c3e-4e27-8f74-5e5cf2a27ed5",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-moved",
+      "responses": [
+        {
+          "uuid": "a931af11-a6a7-499a-9dfa-e6988a1072b3",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": false,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c166a875-5dd2-4242-8e0a-6915706fe1da",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f1df8540-c50f-4e87-a22d-7c6aef09810a",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "2663fe6d-f5d1-4c9f-9a88-70b1d4ebf986",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/mission-result",
+      "responses": [
+        {
+          "uuid": "49a16d72-aea9-4f97-8401-2174cbffa5d0",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": false,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "162489f6-68f8-406b-9338-1bb4005b7c98",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": " ",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "b3a739f0-db18-42c1-b45c-955ed053e464",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7f3404bf-8cd6-4ff8-bd59-920fca163064",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/mission-validation",
+      "responses": [
+        {
+          "uuid": "0ca9399f-a52e-4316-b186-25768dfb6cd3",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": false,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "6f04e5de-c7a6-4d7c-83ca-2a400b92d4da",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftCheckpointsResult",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "92d2bdaf-b1b9-44da-8830-e9c92b2cb6ea",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "55e5615e-d01f-4e39-8d36-2b25b010746d",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "movu-api/lift/v1/health",
+      "responses": [
+        {
+          "uuid": "810a1e89-ce7e-4f62-b3aa-e3c587c554cc",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "yhon",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d191e1b9-4c98-4372-89a2-356d3d38bf83",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d20feb23-ad5d-456d-ae0c-c5c5249bad33",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "0a748b89-dafb-420e-8e5a-0e73b988e022",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/load-detected",
+      "responses": [
+        {
+          "uuid": "076720df-cd0c-4238-b229-e0e7307e4bef",
+          "body": "{\r\n  \"trackId\":\"{{body 'trackId'}}\",\r\n  \r\n  \"barcode\": \"{{faker 'string.uuid'}}\",\r\n  \r\n  \"laneName\": \"{{body 'laneName'}}\"\r\n\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetectedRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "426141ea-f877-4abc-8b99-c65c4d2de314",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetectedRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "dcd890bc-54bb-4f4f-9817-547031deeb66",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "uu82",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LoadDetectedRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "829c7b3d-961d-4a51-9d86-6237dfa7b475",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "a6aaeb0b-0c01-4475-a388-d63d2d001048",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-load-moved",
+      "responses": [
+        {
+          "uuid": "8a4539c1-63eb-44e9-9127-ffd718b7f63d",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadMovedRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "abccb61c-500d-4e8c-b37a-cde46c666211",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadMovedRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "48c04d65-6ba1-451e-a302-491ccc0b4609",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "uu82",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadMovedRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ff286711-a001-4a4c-825d-a3b3127f6327",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d84f930a-85ad-4e28-a750-e27007ad21d9",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-status-update",
+      "responses": [
+        {
+          "uuid": "b4e242e5-cf34-4157-bc86-d35032f063cb",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftStatusDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5df83e36-1188-4ff2-a9a4-5fcbb9e80ddd",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftStatusDetails",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5cd1f30d-a1ee-4e10-ae9e-f5c0484d4a30",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "21b7ef05-be45-4316-97ae-fb8a86f56630",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-delivery",
+      "responses": [
+        {
+          "uuid": "9e8f7bd1-dec6-46b5-bdec-e65e57e326c5",
+          "body": "{\r\n  \"missionId\": \"{{faker 'number.int' min=1 max=100}}\",\r\n  \"trackId\": \"{{body 'trackId'}}\",\r\n  \r\n  \"destination\":\"{{oneOf (array 'ERB' 'SNK' 'TKO' 'DND' 'ZZZ') }}{{body 'liftIdentifier'}}{{faker 'number.int' min=0 max=10}}{{body 'position'}}\",\r\n  \r\n  \"handlingType\": \"Pallet\"\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "45ba5a38-b6d4-4ead-83a8-658d151dc1a5",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ea215065-24d0-4d66-9360-28b10cafdd22",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "uu82",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "79941434-0b79-4096-a717-8dcb1b90b7d6",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "f3e0928c-3160-4da7-88ae-f7382a0046c2",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-pickup",
+      "responses": [
+        {
+          "uuid": "f457720d-69db-4330-ab97-48d42d4c39dc",
+          "body": "{\r\n  \"missionId\": \"{{faker 'number.int' min=1 max=100}}\",\r\n  \"trackId\": \"{{body 'trackId'}}\",\r\n  \r\n  \"destination\":\"{{oneOf (array 'ERB' 'SNK' 'TKO' 'DND' 'ZZZ') }}{{body 'liftIdentifier'}}{{faker 'number.int' min=0 max=10}}{{body 'position'}}\",\r\n  \r\n  \"handlingType\": \"Pallet\"\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "082081e0-032d-4786-8604-0fc565a459bc",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "06581016-e87c-4229-bffe-9b1214155972",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftLoadRequest",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3d907177-7f4a-4fbb-89bd-25b3c0cdd39d",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "50f3ae14-1f6d-4ded-b3ee-30c12178119a",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/lift-state-changed",
+      "responses": [
+        {
+          "uuid": "574f0c6f-11c8-48ff-9698-7cbe5f838215",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftStateDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c87b6f5c-457e-4ca1-a42f-9e2709dcfb96",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftStateDetails",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f6252840-28e2-40e7-b561-294a6cd4a924",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "uu82",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "LiftStateDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1a547485-404e-4375-b200-4e2eb04b5841",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "951e47d1-6294-49e3-81a9-33eec0a57b35",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/position-state-changed",
+      "responses": [
+        {
+          "uuid": "811b2e98-1ef2-4c4a-b8a0-d45d2437bc73",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStateDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c1845a46-35a6-438e-8d70-55c90e8168ea",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStateDetails",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "92fc598a-8393-4f3e-b506-2b4bb0f84cb3",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStateDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "e1f9a177-9693-41bd-bfb9-29a404974042",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "1c979a6a-c16a-413a-bb2c-34da8dbe6a69",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "movu-api/lift/v1/position-status",
+      "responses": [
+        {
+          "uuid": "f6deee9a-bd9e-43be-ae7b-550fc9dcb576",
+          "body": "{\r\n  \"trackId\": \"{{body 'trackId'}}\",\r\n  \"disabled\": false,\r\n  \"barcode\": \"{{faker 'string.uuid'}}\"\r\n\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStatusDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "unprocessable",
+              "invert": true,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3a2c0c39-7456-49f4-987d-25ca9324e96a",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStatusDetails",
+              "invert": true,
+              "operator": "valid_json_schema"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "3e2fea06-9359-47e7-be6c-775ead7b0297",
+          "body": "\"string\"",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "PositionStatusDetails",
+              "invert": false,
+              "operator": "valid_json_schema"
+            },
+            {
+              "target": "body",
+              "modifier": "",
+              "value": "\"unprocessable\"\\s*",
+              "invert": false,
+              "operator": "regex_i"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4639fce4-d8ab-48b7-8598-9f21c7a57794",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "DATABUCKET",
+          "filePath": "",
+          "databucketID": "2lrv",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "folder",
+      "uuid": "7d486940-b14c-459c-bc36-cc3db37a0e94"
+    },
+    {
+      "type": "folder",
+      "uuid": "30f36041-49f7-44ef-950c-1193094f04ec"
+    },
+    {
+      "type": "folder",
+      "uuid": "f3e2f22e-c4bd-41a7-8e75-c2efae60ea44"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "257e7291-6982-48ec-96fe-d5e58bea618c",
+      "id": "juc0",
+      "name": "LiftCheckpointsResult",
+      "documentation": "",
+      "value": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"trackId\": {\n      \"type\": \"integer\",\n      \"format\": \"int32\"\n    },\n    \"missionId\": {\n      \"type\": \"integer\",\n      \"format\": \"int32\"\n    },\n    \"liftIdentifier\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    },\n    \"position\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    },\n    \"result\": {\n      \"enum\": [\n        \"Success\",\n        \"Failure\"\n          ],\n  \"type\": \"string\"\n    },\n    \"error\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    }\n  },\n  \"additionalProperties\": false\n}\n"
+    },
+    {
+      "uuid": "da47e43d-396e-488b-a3dd-25a24b8b601e",
+      "id": "pj7j",
+      "name": "LiftDirectionality",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Inbound\",\r\n    \"Outbound\",\r\n    \"BiDirectional\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "dc4742fb-f866-4263-a638-ac0255dd9cb2",
+      "id": "v14p",
+      "name": "LiftHandlingType",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Pallet\",\r\n    \"Shuttle\",\r\n    \"LoadedShuttle\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "6baa3b27-6db6-4b5d-80fc-282e4cf9d29f",
+      "id": "ld2a",
+      "name": "LiftLoadMovedRequest",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"barcode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"liftIdentifier\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"position\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"reason\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "fd46af15-0446-4576-a041-d8701aee52c1",
+      "id": "3j4j",
+      "name": "LiftLoadRequest",
+      "documentation": "",
+      "value": " {\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"barcode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"position\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"liftIdentifier\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "124377a0-791e-47ad-924a-0ed17df7bb8f",
+      "id": "fvpu",
+      "name": "LiftMission",
+      "documentation": "",
+      "value": " {\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"missionId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"destination\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"handlingType\": {\r\n      \"$ref\": \"#/components/schemas/LiftHandlingType\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "ebec6a3b-90ff-4e50-939d-9aa431e61702",
+      "id": "khyt",
+      "name": "LiftResult",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Success\",\r\n    \"Failure\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "70e4798a-f2e9-492f-88b6-4512bab83217",
+      "id": "b1mm",
+      "name": "LiftStateDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"liftIdentifier\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"enabled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"directionality\": {\r\n      \"enum\": [\r\n        \"Inbound\",\r\n        \"Outbound\",\r\n        \"BiDirectional\"\r\n      ],\r\n      \"type\": \"string\"\r\n    },\r\n    \"message\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "6db24432-6da4-477a-b13d-22d6d9ea7f72",
+      "id": "uwem",
+      "name": "LiftStatus",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Running\",\r\n    \"Stopped\",\r\n    \"Faulted\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "2d4be746-8770-4f50-83a1-dc7a0edaf9f9",
+      "id": "m558",
+      "name": "LiftStatusDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"liftIdentifier\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"currentStatus\": { \r\n      \"enum\": [\r\n          \"Running\",\r\n          \"Stopped\",\r\n          \"Faulted\"\r\n        ],\r\n        \"type\": \"string\"\r\n    },\r\n    \"eStopPulled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"alarmActive\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"message\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "88964922-5dac-45ba-8781-d26d42588b02",
+      "id": "mglr",
+      "name": "LiftUnprocessableReasonType",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Fault\",\r\n    \"Hold\"\r\n  ],\r\n  \"type\": \"string\"\r\n}\r\n"
+    },
+    {
+      "uuid": "d3ed6a6e-79be-459f-94a7-f5c9ce53bd6f",
+      "id": "uu82",
+      "name": "LiftUnprocessableDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"reason\": \"{{dataRaw 'LiftUnprocessableReasonType' }}\",\r\n    \"message\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "771c290e-fa25-47ec-8205-b4d91975f6bd",
+      "id": "2dqv",
+      "name": "LoadDetectedRequest",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"laneName\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "458d947f-94cb-4e5e-8f86-8b3c933a52f9",
+      "id": "7rgc",
+      "name": "LoadDropped",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"barcode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"laneName\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "76692522-79bf-46eb-9a7a-e4fbdac56dec",
+      "id": "yhon",
+      "name": "MovuHealth",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"apiStatus\": {\r\n      \"$ref\": \"#/components/schemas/MovuHealthStatus\"\r\n    },\r\n    \"healthChecks\": {\r\n      \"type\": \"array\",\r\n      \"items\": {\r\n        \"$ref\": \"#/components/schemas/MovuHealthCheck\"\r\n      },\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "48e41d9f-b12a-4ef8-bbf7-ed62bd18598d",
+      "id": "1r0k",
+      "name": "MovuHealthCheck",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"name\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"status\": {\r\n      \"$ref\": \"#/components/schemas/MovuHealthStatus\"\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "01fd558d-d96e-400e-bf14-9cd0a463d87e",
+      "id": "2fkv",
+      "name": "MovuHealthStatus",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Unhealthy\",\r\n    \"Degraded\",\r\n    \"Healthy\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "f1dcfa94-ad2f-4140-a4b5-020e85e31070",
+      "id": "z821",
+      "name": "MovuPositionDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"trackId\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\"\r\n    },\r\n    \"disabled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"barcode\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "899937c1-cb1c-460d-ac9e-c17e5e34e4fb",
+      "id": "tz5v",
+      "name": "PositionStatus",
+      "documentation": "",
+      "value": "{\r\n  \"enum\": [\r\n    \"Empty\",\r\n    \"Occupied\",\r\n    \"Faulted\"\r\n  ],\r\n  \"type\": \"string\"\r\n}"
+    },
+    {
+      "uuid": "7ff4b479-e9f0-47a2-894e-e11673ec45bb",
+      "id": "p8kv",
+      "name": "PositionStateDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"required\": [\r\n    \"direction\",\r\n    \"enabled\",\r\n    \"position\"\r\n  ],\r\n  \"properties\": {\r\n    \"position\": {\r\n      \"type\": \"string\"\r\n    },\r\n    \"direction\": {\r\n      \"enum\": [\r\n        \"Inbound\",\r\n        \"Outbound\"\r\n      ],\r\n      \"type\": \"string\"\r\n    },\r\n    \"enabled\": {\r\n      \"type\": \"boolean\"\r\n    },\r\n    \"message\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": false\r\n}"
+    },
+    {
+      "uuid": "415671ac-0736-4e89-9f48-9d58946fa199",
+      "id": "bayy",
+      "name": "PositionStatusDetails",
+      "documentation": "",
+      "value": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"trackId\": {\n      \"type\": \"integer\",\n      \"format\": \"int32\"\n    },\n    \"position\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    },\n    \"currentStatus\": {\n        \"enum\": [\n          \"Empty\",\n          \"Occupied\",\n          \"Faulted\"\n        ],\n        \"type\": \"string\"\n    },\n    \"liftIdentifier\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    },\n    \"barcode\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    },\n    \"message\": {\n      \"type\": \"string\",\n      \"nullable\": true\n    }\n  },\n  \"additionalProperties\": false\n}"
+    },
+    {
+      "uuid": "f380de71-811a-4fbe-9077-a8ca727d9f6e",
+      "id": "2lrv",
+      "name": "ProblemDetails",
+      "documentation": "",
+      "value": "{\r\n  \"type\": \"object\",\r\n  \"properties\": {\r\n    \"type\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"title\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"status\": {\r\n      \"type\": \"integer\",\r\n      \"format\": \"int32\",\r\n      \"nullable\": true\r\n    },\r\n    \"detail\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    },\r\n    \"instance\": {\r\n      \"type\": \"string\",\r\n      \"nullable\": true\r\n    }\r\n  },\r\n  \"additionalProperties\": { }\r\n}"
+    }
+  ],
+  "callbacks": []
+}

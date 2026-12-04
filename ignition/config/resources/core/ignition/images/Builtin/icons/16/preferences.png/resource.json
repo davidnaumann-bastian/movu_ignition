@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "preferences.png"
+  ],
+  "attributes": {
+    "width": 16,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "import",
+      "timestamp": "2026-12-04T19:44:24Z"
+    },
+    "size": 338,
+    "lastModificationSignature": "df84833130e4ac15372e95178f0d104ddd0fbe3a4fa5e6759d157e22afab8847",
+    "height": 16
+  }
+}

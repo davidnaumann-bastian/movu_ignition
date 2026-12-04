@@ -1,0 +1,67 @@
+services:
+  pandg-ignition:
+    image: inductiveautomation/ignition:8.3
+    container_name: pandg-ignition
+    environment:
+      ACCEPT_IGNITION_EULA: "Y"
+    ports:
+      - "2000:8088"
+      - "2001:8043"
+    volumes:
+      - ./ignition/config:/usr/local/bin/ignition/data/config
+      - ./ignition/projects:/usr/local/bin/ignition/data/projects
+    command: ["-n", "ignition"]
+    restart: unless-stopped
+
+  pandg-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pandg-ignition-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_MEMORY_LIMIT_MB: "512"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    deploy:
+      resources:
+        limits:
+          memory: 1G # Hard container ceiling (leave headroom above MSSQL_MEMORY_LIMIT_MB)
+          cpus: "1.0"
+    ports:
+      - "2433:1433"
+    volumes:
+      - pandg-sql-data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+  pandg-mockoon:
+    image: mockoon/cli:latest
+    container_name: pandg-mockoon-server
+    ports:
+      - "3001:3001"
+      - "3006:3006"
+    volumes:
+      - ./movu_mocks/equipment.json:/data/equipment.json:readonly
+      - ./movu_mocks/lift.json:/data/lift.json:readonly
+    command: 
+      - "--data"
+      - "/data/equipment.json"
+      - "/data/lift.json"
+      - "--port"
+      - "3001"
+      - "3006"
+    restart: unless-stopped
+    depends_on:
+      - pandg-ignition
+
+volumes:
+  pandg-ignition-data:
+  pandg-sql-data:
+

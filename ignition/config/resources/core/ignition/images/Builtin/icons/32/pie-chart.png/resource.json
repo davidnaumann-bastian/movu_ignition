@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "pie-chart.png"
+  ],
+  "attributes": {
+    "width": 32,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "import",
+      "timestamp": "2026-12-04T19:44:24Z"
+    },
+    "size": 976,
+    "lastModificationSignature": "01a57286f1f53af0014b2f08fda7db6ea021476af69a83f2d9d84f5d3ed5485a",
+    "height": 32
+  }
+}

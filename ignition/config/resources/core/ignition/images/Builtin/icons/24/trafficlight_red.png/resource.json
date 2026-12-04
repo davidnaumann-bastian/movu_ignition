@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "trafficlight_red.png"
+  ],
+  "attributes": {
+    "width": 24,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "import",
+      "timestamp": "2026-12-04T19:44:24Z"
+    },
+    "size": 595,
+    "lastModificationSignature": "18ad76a40ea49c9d5388b312b0d3e5480d6795fbc86bf97d9f1aca1ee7c72351",
+    "height": 24
+  }
+}
