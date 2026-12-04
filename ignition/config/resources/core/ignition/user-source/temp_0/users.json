@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "uuid": "efe405f1-7904-46d1-a1df-191f840c69af",
+      "username": "Bastian",
+      "schedule": "Always",
+      "password": "[72D080D9]cc8deb57740961cc8ed16c878ec3ea16182998887efbfe1112cbefbc8cc4e233",
+      "passwordDate": "20261204.202825695+0000",
+      "passwordHistory": [],
+      "createdDate": "20261204.202825694+0000",
+      "lastModifiedDate": "20261204.202825694+0000",
+      "roles": [
+        "7b265b38-d5e9-4085-80e8-06d78777377b"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    }
+  ],
+  "roles": [
+    {
+      "uuid": "7b265b38-d5e9-4085-80e8-06d78777377b",
+      "rolename": "Administrator",
+      "createdDate": "20261204.202825694+0000",
+      "lastModifiedDate": "20261204.202825694+0000"
+    }
+  ]
+}
