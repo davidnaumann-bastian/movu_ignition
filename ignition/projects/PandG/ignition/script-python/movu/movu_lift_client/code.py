@@ -3,7 +3,7 @@ from movu.http_udt_client import HttpUDTClient
 
 class MovuLiftClient(HttpUDTClient):
 	def __init__(self, base_url='http://localhost:3006', tag_provider='default', tag_root='MovuApi'):
-		super(MovuApiClient, self).__init__(
+		super(MovuLiftClient, self).__init__(
 			base_url=base_url,
 			tag_provider=tag_provider,
 			tag_root=tag_root
