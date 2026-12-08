@@ -52,8 +52,8 @@
     ],
     "type": "AnyOf"
   },
-  "systemAuthProfile": "temp_0",
-  "systemIdentityProvider": "temp_0",
+  "systemAuthProfile": "default_0",
+  "systemIdentityProvider": "default",
   "userInactivityTimeout": 10,
   "writePermissions": {
     "securityLevels": [

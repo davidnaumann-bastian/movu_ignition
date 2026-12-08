@@ -1,6 +1,6 @@
 {
   "scope": "A",
-  "description": "Automatically generated Ignition Identity Provider which uses the User Source Profile named \"default\".",
+  "description": "Automatically generated Ignition Identity Provider which uses the User Source Profile named \"default_0\".",
   "version": 1,
   "restricted": false,
   "overridable": true,
@@ -10,9 +10,9 @@
   "attributes": {
     "lastModification": {
       "actor": "system-init",
-      "timestamp": "2026-12-04T19:44:06Z"
+      "timestamp": "2026-12-08T19:00:33Z"
     },
-    "uuid": "3e0ddb45-07af-4c8b-9a0e-fb1cb9faec56",
-    "lastModificationSignature": "f54bbdd4b5a4e5ab04fbf6ba76dafbf3a8d021b054037856c614e500070a1c9a"
+    "uuid": "4dde5985-efec-4bfa-a5e7-983b37cda817",
+    "lastModificationSignature": "0f71c4899339537395d0df910a3f3982f94532d8b50a21d457034db8b724b8f4"
   }
 }
