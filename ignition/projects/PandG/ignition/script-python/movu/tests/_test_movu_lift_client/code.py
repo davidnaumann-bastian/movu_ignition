@@ -1,125 +1,62 @@
 import unittest
+import system.tag
 
 from movu.movu_lift_client import MovuLiftClient
 
 
 class MovuLiftClientTests(unittest.TestCase):
+	def assert_status(self, operation, response, expected_status):
+		status = response.getStatusCode()
+		message = '{0}: HTTP {1} - {2}'.format(
+			operation,
+			status,
+			getattr(response, 'text', '')
+		)
+		if expected_status is None:
+			self.assertTrue(200 <= status < 300, message)
+		else:
+			self.assertEqual(status, expected_status, message)
+
 	def setUp(self):
-		self.movu_client = MovuLiftClient()
-		self.checkpoint_result = {
-			"result": "Success",
-			"missionId": 123,
-			"liftIdentifier": "LIFT1",
-			"position": "P1"
-		}
-		self.lift_load_request = {
-			"liftIdentifier": "LIFT1",
-			"barcode": "LOAD1"
-		}
-		self.position_details = {
-			"position": "P1",
-			"currentStatus": "Occupied",
-			"liftIdentifier": "LIFT1"
-		}
-
-	def assert_status(self, endpoint, response, expected_status):
-		status_code = response.getStatusCode()
-		self.assertEqual(
-			status_code,
-			expected_status,
-			"{0}: HTTP {1}, expected {2} - {3}".format(
-				endpoint,
-				status_code,
-				expected_status,
-				response.text
-			)
+		self.client = MovuLiftClient(
+			base_url='http://localhost:3006',
+			tag_provider='default',
+			tag_root='MovuApi'
 		)
 
-	def test_health(self):
-		self.assert_status("health", self.movu_client.get_health(), 200)
+	def test_api_smoke(self):
+		client = self.client
+		self.assert_status('lift_moved_result', client.lift_moved_result(body={'result': 'Success'}), 200)
+		self.assert_status('mission_result', client.mission_result(body={'result': 'Success'}), 200)
+		self.assert_status('mission_validation_result', client.mission_validation_result(body={'result': 'Success'}), 200)
+		self.assert_status('lift_health', client.lift_health(), 200)
+		self.assert_status('lift_load_moved', client.lift_load_moved(body={'barcode': 'test', 'liftIdentifier': 'test'}), 200)
+		self.assert_status('lift_state_change', client.lift_state_change(body={'enabled': True, 'liftIdentifier': 'test'}), 200)
+		self.assert_status('lift_status_update', client.lift_status_update(body={'alarmActive': True, 'currentStatus': 'Running', 'eStopPulled': True, 'liftIdentifier': 'test'}), 200)
+		self.assert_status('lift_delivery', client.lift_delivery(body={'liftIdentifier': 'test'}), 200)
+		self.assert_status('lift_pickup', client.lift_pickup(body={'liftIdentifier': 'test'}), 200)
+		self.assert_status('position_state_changed', client.position_state_changed(body={'direction': 'Inbound', 'enabled': True, 'position': 'test'}), 200)
+		self.assert_status('position_status', client.position_status(body={'currentStatus': 'Empty', 'position': 'test'}), 200)
 
-	def test_lift_moved(self):
-		self.assert_status(
-			"lift moved",
-			self.movu_client.report_lift_moved(self.checkpoint_result),
-			200
+
+	def test_tag_population_smoke(self):
+		client = self.client
+		self.assert_status('lift_delivery', client.lift_delivery(body={'liftIdentifier': 'test'}), 200)
+		tag_value = system.tag.readBlocking([client._default_tag_path('lift_delivery') + '/missionId'])[0]
+		self.assertTrue(
+			tag_value.quality.isGood(),
+			'Tag was not populated: ' + client._default_tag_path('lift_delivery') + '/missionId'
+		)
+		self.assert_status('lift_pickup', client.lift_pickup(body={'liftIdentifier': 'test'}), 200)
+		tag_value = system.tag.readBlocking([client._default_tag_path('lift_pickup') + '/missionId'])[0]
+		self.assertTrue(
+			tag_value.quality.isGood(),
+			'Tag was not populated: ' + client._default_tag_path('lift_pickup') + '/missionId'
+		)
+		self.assert_status('position_status', client.position_status(body={'currentStatus': 'Empty', 'position': 'test'}), 200)
+		tag_value = system.tag.readBlocking([client._default_tag_path('position_status') + '/disabled'])[0]
+		self.assertTrue(
+			tag_value.quality.isGood(),
+			'Tag was not populated: ' + client._default_tag_path('position_status') + '/disabled'
 		)
 
-	def test_mission_result(self):
-		self.assert_status(
-			"mission result",
-			self.movu_client.report_mission_result(self.checkpoint_result),
-			200
-		)
-
-	def test_mission_validation(self):
-		self.assert_status(
-			"mission validation",
-			self.movu_client.report_mission_validation(self.checkpoint_result),
-			200
-		)
-
-	def test_lift_load_moved(self):
-		self.assert_status(
-			"lift load moved",
-			self.movu_client.report_lift_load_moved({
-				"barcode": "LOAD1",
-				"liftIdentifier": "LIFT1",
-				"position": "P1"
-			}),
-			200
-		)
-
-	def test_lift_state_changed(self):
-		self.assert_status(
-			"lift state changed",
-			self.movu_client.report_lift_state_changed({
-				"liftIdentifier": "LIFT1",
-				"enabled": True
-			}),
-			200
-		)
-
-	def test_lift_status_update(self):
-		self.assert_status(
-			"lift status update",
-			self.movu_client.report_lift_status_update({
-				"liftIdentifier": "LIFT1",
-				"currentStatus": "Running",
-				"eStopPulled": False,
-				"alarmActive": False
-			}),
-			200
-		)
-
-	def test_lift_delivery(self):
-		self.assert_status(
-			"lift delivery",
-			self.movu_client.request_lift_delivery(self.lift_load_request),
-			200
-		)
-
-	def test_lift_pickup(self):
-		self.assert_status(
-			"lift pickup",
-			self.movu_client.request_lift_pickup(self.lift_load_request),
-			200
-		)
-
-	def test_position_status(self):
-		self.assert_status(
-			"position status",
-			self.movu_client.get_position_status(self.position_details),
-			200
-		)
-
-	def test_position_state_changed(self):
-		self.assert_status(
-			"position state changed",
-			self.movu_client.report_position_state_changed({
-				"position": "P1",
-				"direction": "Inbound",
-				"enabled": True
-			}),
-			200
-		)
