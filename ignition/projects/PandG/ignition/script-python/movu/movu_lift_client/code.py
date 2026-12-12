@@ -2,19 +2,36 @@ from movu.http_udt_client import HttpUDTClient
 
 
 class MovuLiftClient(HttpUDTClient):
+	API_ROOT = '/movu-api/lift/v1'
+
 	def __init__(
 		self,
 		base_url='http://localhost:3006',
 		tag_provider='default',
-		tag_root='MovuApi',
-		lift_identifier=''
+		tag_root='Movu',
+		lift_identifier='',
+		timeout=10000,
+		http_client=None
 	):
 		super(MovuLiftClient, self).__init__(
 			base_url=base_url,
 			tag_provider=tag_provider,
-			tag_root=tag_root
+			tag_root=tag_root,
+			timeout=timeout,
+			http_client=http_client
 		)
 		self.lift_identifier = lift_identifier
+
+	def _resource(self, route):
+		return self.API_ROOT + '/' + route
+
+	def _lift_identifier(self, lift_identifier):
+		if lift_identifier is None:
+			return self.lift_identifier
+		return lift_identifier
+
+	def _post(self, route, body):
+		return self._request('POST', self._resource(route), body)
 
 	def _checkpoint_result_body(
 		self,
@@ -25,24 +42,24 @@ class MovuLiftClient(HttpUDTClient):
 		error_code,
 		error_message
 	):
-		error_details = []
-		if result == 'Failure':
-			error_details.append({
-				'errorCode': error_code,
-				'message': error_message
-			})
-		return {
+		if result not in ('Success', 'Failure'):
+			raise ValueError('Checkpoint result must be Success or Failure')
+		body = {
 			'missionId': mission_id,
 			'liftIdentifier': self._lift_identifier(lift_identifier),
 			'position': position,
-			'result': result,
-			'errorDetails': error_details
+			'result': result
 		}
-
-	def _lift_identifier(self, lift_identifier):
-		if lift_identifier is None:
-			return self.lift_identifier
-		return lift_identifier
+		if result == 'Failure':
+			if error_code is None or error_message is None:
+				raise ValueError(
+					'Checkpoint Failure requires error_code and error_message'
+				)
+			body['errorDetails'] = [{
+				'errorCode': str(error_code),
+				'message': error_message
+			}]
+		return body
 
 	def lift_moved(
 		self,
@@ -53,10 +70,8 @@ class MovuLiftClient(HttpUDTClient):
 		error_message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/lift-moved'
-		return self._request(
-			'POST',
-			path,
+		return self._post(
+			'lift-moved',
 			self._checkpoint_result_body(
 				result,
 				mission_id,
@@ -76,10 +91,8 @@ class MovuLiftClient(HttpUDTClient):
 		error_message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/mission-result'
-		return self._request(
-			'POST',
-			path,
+		return self._post(
+			'mission-result',
 			self._checkpoint_result_body(
 				result,
 				mission_id,
@@ -99,10 +112,8 @@ class MovuLiftClient(HttpUDTClient):
 		error_message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/mission-validation'
-		return self._request(
-			'POST',
-			path,
+		return self._post(
+			'mission-validation',
 			self._checkpoint_result_body(
 				result,
 				mission_id,
@@ -114,8 +125,7 @@ class MovuLiftClient(HttpUDTClient):
 		)
 
 	def lift_health(self):
-		path = '/movu-api/lift/v1/health'
-		return self._request('GET', path, None)
+		return self._request('GET', self._resource('health'))
 
 	def lift_load_moved(
 		self,
@@ -124,17 +134,12 @@ class MovuLiftClient(HttpUDTClient):
 		reason=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/lift-load-moved'
-		return self._request(
-			'POST',
-			path,
-			{
-				'barcode': barcode,
-				'liftIdentifier': self._lift_identifier(lift_identifier),
-				'position': position,
-				'reason': reason
-			}
-		)
+		return self._post('lift-load-moved', {
+			'barcode': barcode,
+			'liftIdentifier': self._lift_identifier(lift_identifier),
+			'position': position,
+			'reason': reason
+		})
 
 	def lift_state_change(
 		self,
@@ -142,16 +147,11 @@ class MovuLiftClient(HttpUDTClient):
 		message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/lift-state-changed'
-		return self._request(
-			'POST',
-			path,
-			{
-				'liftIdentifier': self._lift_identifier(lift_identifier),
-				'enabled': enabled,
-				'message': message
-			}
-		)
+		return self._post('lift-state-changed', {
+			'liftIdentifier': self._lift_identifier(lift_identifier),
+			'enabled': enabled,
+			'message': message
+		})
 
 	def lift_status_update(
 		self,
@@ -161,31 +161,26 @@ class MovuLiftClient(HttpUDTClient):
 		message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/lift-status-update'
-		return self._request(
-			'POST',
-			path,
-			{
-				'liftIdentifier': self._lift_identifier(lift_identifier),
-				'alarmActive': alarm_active,
-				'currentStatus': current_status,
-				'eStopPulled': e_stop_pulled,
-				'message': message
-			}
-		)
+		body = {
+			'liftIdentifier': self._lift_identifier(lift_identifier),
+			'alarmActive': alarm_active,
+			'currentStatus': current_status,
+			'eStopPulled': e_stop_pulled
+		}
+		if message is not None:
+			body['message'] = message
+		return self._post('lift-status-update', body)
 
 	def lift_delivery(self, barcode=None, lift_identifier=None):
-		path = '/movu-api/lift/v1/lift-delivery'
-		return self._request('POST', path, {
+		return self._post('lift-delivery', {
 			'liftIdentifier': self._lift_identifier(lift_identifier),
 			'barcode': barcode
 		})
 
-	def lift_pickup(self, barcode=None, lift_identifier=None):
-		path = '/movu-api/lift/v1/lift-pickup'
-		return self._request('POST', path, {
+	def lift_pickup(self, barcode='', lift_identifier=None):
+		return self._post('lift-pickup', {
 			'liftIdentifier': self._lift_identifier(lift_identifier),
-			'barcode': barcode
+			'barcode': ''
 		})
 
 	def position_state_changed(
@@ -193,10 +188,9 @@ class MovuLiftClient(HttpUDTClient):
 		position,
 		direction,
 		enabled,
-		message=None
+		message=''
 	):
-		path = '/movu-api/lift/v1/position-state-changed'
-		return self._request('POST', path, {
+		return self._post('position-state-changed', {
 			'position': position,
 			'direction': direction,
 			'enabled': enabled,
@@ -211,12 +205,13 @@ class MovuLiftClient(HttpUDTClient):
 		message=None,
 		lift_identifier=None
 	):
-		path = '/movu-api/lift/v1/position-status'
-		return self._request('POST', path, {
+		body = {
 			'position': position,
-			'currentStatus': current_status,
-			'liftIdentifier': self._lift_identifier(lift_identifier),
-			'barcode': barcode,
-			'message': message
-		})
-
+			'currentStatus': current_status
+		}
+		identifier = self._lift_identifier(lift_identifier)
+		if identifier:
+			body['liftIdentifier'] = identifier
+		if barcode:
+			body['barcode'] = barcode
+		return self._post('position-status', body)

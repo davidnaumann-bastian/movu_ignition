@@ -1,0 +1,31 @@
+{
+  "name": "Movu",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Channel1",
+      "tagType": "Folder",
+      "tags": [
+        {"name": "State", "tagType": "UdtInstance", "typeId": "Movu/Movu_ChannelState"}
+      ]
+    },
+    {
+      "name": "Inbound",
+      "tagType": "Folder",
+      "tags": [
+        {"name": "LiftIN", "tagType": "UdtInstance", "typeId": "Movu/Movu_LiftIN"},
+        {"name": "LiftOUT", "tagType": "UdtInstance", "typeId": "Movu/Movu_LiftOUT"},
+        {"name": "NonLiftIN", "tagType": "UdtInstance", "typeId": "Movu/Movu_NonLiftIN"},
+        {"name": "NonLiftOUT", "tagType": "UdtInstance", "typeId": "Movu/Movu_NonLiftOUT"},
+        {"name": "Mission", "tagType": "UdtInstance", "typeId": "Movu/Movu_Mission"},
+        {
+          "name": "Pos",
+          "tagType": "Folder",
+          "tags": [
+            {"name": "2", "tagType": "UdtInstance", "typeId": "Movu/Movu_PositionState"}
+          ]
+        }
+      ]
+    }
+  ]
+}
