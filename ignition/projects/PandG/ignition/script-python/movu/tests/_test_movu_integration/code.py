@@ -9,7 +9,7 @@ from movu.movu_lift_opc_service import MovuLiftOpcService
 class MovuMockoonIntegrationTests(unittest.TestCase):
 	def setUp(self):
 		self.client = MovuLiftClient(
-			base_url='http://pandg-mockoon:3006',
+			base_url='http://localhost:3006',
 			lift_identifier='WH1INBLFT001'
 		)
 		self.service = MovuLiftOpcService(
