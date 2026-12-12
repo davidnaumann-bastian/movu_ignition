@@ -42,3 +42,9 @@
 
 # Ignition configuration
 **/ignition/config/
+
+# Python igore
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
