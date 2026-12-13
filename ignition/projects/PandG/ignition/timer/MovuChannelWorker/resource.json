@@ -1,0 +1,15 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "handleTimerEvent.py"
+  ],
+  "attributes": {
+    "delay": 100,
+    "fixedDelay": true,
+    "sharedThread": false,
+    "enabled": true
+  }
+}

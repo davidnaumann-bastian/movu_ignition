@@ -1,6 +1,21 @@
 # Movu Ignition
 
+## Documentation
+
+- [Documentation index](./docs/README.md)
+- [Current architecture](./docs/architecture.md)
+- [PLC and OPC setup](./docs/plc-opc-setup.md)
+
 ## Start the stack with Docker
+
+## PLC package
+
+The complete Studio 5000 handoff package is vendored in
+[plc-package/](./plc-package/). It contains all 19 component L5X files, both
+example programs, the original import guide, and a SHA-256 manifest.
+
+Use [the PLC and OPC setup guide](./docs/plc-opc-setup.md) before importing it
+into a controller project.
 
 ### Prerequisites
 
@@ -97,12 +112,40 @@ docker compose restart pandg-mockoon
 
 If any test fails, the runner raises an `AssertionError`.
 
+## Gateway events
+
+The PandG project includes these initial gateway event resources:
+
+- `MovuChannelWorker`: Dedicated, Fixed Delay timer at 100 ms
+- `MovuStatusSequence`: heartbeat request timer at 500 ms
+- `MovuHealthSequence`: health request timer at 2000 ms
+- `MovuPickupPoll`: pickup grant poll at 1000 ms
+- `MovuLiftMoved`: tag-change raiser for `LiftIN/MovedToPosition_Req`
+- `MovuMissionResult`: tag-change raiser for `LiftIN/MissionDone_Req`
+- `MovuLoadMoved`: tag-change raiser for `LiftIN/LoadMoved_Req`
+
+These events use `Movu/Channel1/Requests` and target the `MovuOpc` simulator
+mapping plus Mockoon. They are a bench event layer, not the complete
+production mission/retry state machine; see [Current architecture](./docs/architecture.md).
+
+After importing/reimporting the UDT definitions and instances, scan or save the
+PandG project once so the timer and tag-change resources start. Reimporting the
+definition without the instance file leaves only empty folders and the event
+workers have no request records.
+
 ## PLC OPC setup
 
 For a real controller connection, import:
 
 1. [udts/movu_opc_udt.json](./udts/movu_opc_udt.json)
 2. [udts/movu_opc_instances.json](./udts/movu_opc_instances.json)
+
+The development gateway's `MovuPLC` device uses the Logix driver and connects
+to `10.39.60.78`. The controller-scope `PalletTrack.Movu` record is included in
+the OPC mapping. Set `MemberSeparator` to `.` for this connection.
+
+[movu_mocks/movu_opc_program.csv](./movu_mocks/movu_opc_program.csv) remains an
+optional simulator program for offline testing.
 
 The OPC exports are parameterized by the Ignition Logix device and controller
 tag names. Follow [the PLC and OPC setup guide](./docs/plc-opc-setup.md) to

@@ -36,7 +36,9 @@ class MovuLiftOpcService(object):
 		channel='default',
 		lift_identifier=None,
 		tag_provider='default',
-		tag_root='Movu'
+		tag_root='Movu',
+		plc_tag_root=None,
+		packed_position_outputs=None
 	):
 		self.client = client
 		self.area = area
@@ -48,11 +50,21 @@ class MovuLiftOpcService(object):
 		)
 		self.tag_provider = tag_provider or client.tag_provider
 		self.tag_root = tag_root.strip('/ ')
+		self.plc_tag_root = (
+			plc_tag_root.strip('/ ')
+			if plc_tag_root is not None
+			else self.tag_root
+		)
+		self.packed_position_outputs = (
+			packed_position_outputs
+			if packed_position_outputs is not None
+			else self.plc_tag_root != self.tag_root
+		)
 
-	def _path(self, path):
+	def _path(self, path, tag_root=None):
 		return '[{0}]{1}/{2}'.format(
 			self.tag_provider,
-			self.tag_root,
+			tag_root or self.tag_root,
 			path.strip('/ ')
 		)
 
@@ -70,6 +82,15 @@ class MovuLiftOpcService(object):
 				self.channel,
 				'/' + member_path if member_path else ''
 			)
+		)
+
+	def _plc_area_path(self, member_path=''):
+		return self._path(
+			'{0}{1}'.format(
+				self.area,
+				'/' + member_path if member_path else ''
+			),
+			self.plc_tag_root
 		)
 
 	def _read_paths(self, paths):
@@ -119,6 +140,30 @@ class MovuLiftOpcService(object):
 			return 'Pos_Disabled{0}'.format(position_index)
 		return 'Disabled{0}'.format(position_index)
 
+	def _packed_position_member(self, source):
+		if source in ('lift', 'zone'):
+			return 'Pos_Disabled'
+		return 'Disabled'
+
+	def _write_position_disabled(self, output_root, source, position_index, value):
+		if not self.packed_position_outputs:
+			member = self._position_disabled_name(position_index, source)
+			self._write_members(
+				output_root,
+				[member],
+				{member: value}
+			)
+			return
+		member = self._packed_position_member(source)
+		packed = self._read_members(output_root, [member])[member]
+		mask = 1 << position_index
+		updated = packed | mask if value else packed & ~mask
+		self._write_members(
+			output_root,
+			[member],
+			{member: updated}
+		)
+
 	def _is_success(self, response):
 		return 200 <= response.getStatusCode() < 300
 
@@ -145,7 +190,7 @@ class MovuLiftOpcService(object):
 		if reason not in self.REFUSAL_REASONS:
 			raise ValueError('Unsupported Movu refusal reason: ' + str(reason))
 		self._write_members(
-			self._area_path('LiftOUT'),
+			self._plc_area_path('LiftOUT'),
 			['LastMessage', 'LastReason'],
 			{
 				'LastMessage': message,
@@ -192,7 +237,7 @@ class MovuLiftOpcService(object):
 
 	def lift_status_update(self):
 		values = self._read_members(
-			self._area_path('LiftIN'),
+			self._plc_area_path('LiftIN'),
 			['LiftStatus', 'EStopPulled', 'AlarmActive']
 		)
 		status = self.STATUS_NAMES.get(values['LiftStatus'])
@@ -216,7 +261,7 @@ class MovuLiftOpcService(object):
 			{'ServiceHealthy': healthy}
 		)
 		self._write_members(
-			self._area_path('LiftOUT'),
+			self._plc_area_path('LiftOUT'),
 			['ServiceHealthy'],
 			{'ServiceHealthy': healthy}
 		)
@@ -228,11 +273,17 @@ class MovuLiftOpcService(object):
 			lift_identifier=self.lift_identifier
 		)
 		self._write_mission(response)
+		if self._is_success(response):
+			self._write_members(
+				self._area_path('Mission'),
+				['Owner'],
+				{'Owner': 1}
+			)
 		return response
 
 	def lift_delivery(self):
 		lift_in = self._read_members(
-			self._area_path('LiftIN'),
+			self._plc_area_path('LiftIN'),
 			['LoadBarcode']
 		)
 		if not lift_in['LoadBarcode']:
@@ -242,6 +293,12 @@ class MovuLiftOpcService(object):
 			lift_identifier=self.lift_identifier
 		)
 		self._write_mission(response)
+		if self._is_success(response):
+			self._write_members(
+				self._area_path('Mission'),
+				['Owner'],
+				{'Owner': 2}
+			)
 		return response
 
 	def mission_validation(
@@ -266,7 +323,7 @@ class MovuLiftOpcService(object):
 		error_message=None
 	):
 		lift_in = self._read_members(
-			self._area_path('LiftIN'),
+			self._plc_area_path('LiftIN'),
 			['MovedToPosition_Failure', 'MovedToPosition_Error']
 		)
 		mission = self._checkpoint_context()
@@ -293,7 +350,7 @@ class MovuLiftOpcService(object):
 
 	def mission_result(self, error_code=None, error_message=None):
 		lift_in = self._read_members(
-			self._area_path('LiftIN'),
+			self._plc_area_path('LiftIN'),
 			[
 				'LoadReceived_Failure',
 				'LoadReceived_Error',
@@ -348,7 +405,7 @@ class MovuLiftOpcService(object):
 
 	def lift_load_moved(self):
 		values = self._read_members(
-			self._area_path('LiftIN'),
+			self._plc_area_path('LiftIN'),
 			[
 				'LoadCurrentBarcode',
 				'LoadCurrentPosition',
@@ -372,13 +429,13 @@ class MovuLiftOpcService(object):
 		current_status=None
 	):
 		if source == 'lift':
-			base_path = self._area_path(
+			base_path = self._plc_area_path(
 				'LiftIN/{0}'.format(
 					self._position_input_name(position_index)
 				)
 			)
 		elif source == 'nonlift':
-			base_path = self._area_path(
+			base_path = self._plc_area_path(
 				'NonLiftIN/{0}'.format(
 					self._position_input_name(position_index)
 				)
@@ -386,7 +443,7 @@ class MovuLiftOpcService(object):
 		elif source == 'zone':
 			if not zone:
 				raise ValueError('zone is required for a zone position')
-			base_path = self._area_path('Zone/{0}/CNV'.format(zone))
+			base_path = self._plc_area_path('Zone/{0}/CNV'.format(zone))
 		else:
 			raise ValueError('Unsupported position source: ' + str(source))
 		plc = self._read_members(
@@ -417,18 +474,16 @@ class MovuLiftOpcService(object):
 		)
 		data = self._require_response_data(response, ['disabled'])
 		if data is not None:
-			output = self._area_path(
+			output = self._plc_area_path(
 				'LiftOUT'
 				if source in ('lift', 'zone')
 				else 'NonLiftOUT'
 			)
-			disabled_member = (
-				self._position_disabled_name(position_index, source)
-			)
-			self._write_members(
+			self._write_position_disabled(
 				output,
-				[disabled_member],
-				{disabled_member: data['disabled']}
+				source,
+				position_index,
+				data['disabled']
 			)
 			self._write_members(
 				self._area_path('Pos/{0}'.format(position_index)),
@@ -441,7 +496,7 @@ class MovuLiftOpcService(object):
 		return response
 
 	def position_state_changed(self, position, position_index, direction):
-		pos_dir = self._area_path(
+		pos_dir = self._plc_area_path(
 			'LiftIN/{0}/PosDir'.format(
 				self._position_input_name(position_index)
 			)

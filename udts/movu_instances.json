@@ -1,28 +1,106 @@
 {
-  "name": "Movu",
-  "tagType": "Folder",
   "tags": [
     {
-      "name": "Channel1",
+      "name": "Movu",
       "tagType": "Folder",
       "tags": [
-        {"name": "State", "tagType": "UdtInstance", "typeId": "Movu/Movu_ChannelState"}
-      ]
-    },
-    {
-      "name": "Inbound",
-      "tagType": "Folder",
-      "tags": [
-        {"name": "LiftIN", "tagType": "UdtInstance", "typeId": "Movu/Movu_LiftIN"},
-        {"name": "LiftOUT", "tagType": "UdtInstance", "typeId": "Movu/Movu_LiftOUT"},
-        {"name": "NonLiftIN", "tagType": "UdtInstance", "typeId": "Movu/Movu_NonLiftIN"},
-        {"name": "NonLiftOUT", "tagType": "UdtInstance", "typeId": "Movu/Movu_NonLiftOUT"},
-        {"name": "Mission", "tagType": "UdtInstance", "typeId": "Movu/Movu_Mission"},
         {
-          "name": "Pos",
+          "name": "Channel1",
           "tagType": "Folder",
           "tags": [
-            {"name": "2", "tagType": "UdtInstance", "typeId": "Movu/Movu_PositionState"}
+            {
+              "name": "State",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_ChannelState"
+            },
+            {
+              "name": "Requests",
+              "tagType": "Folder",
+              "tags": [
+                {
+                  "name": "Pickup",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "Delivery",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "MissionValidation",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "LiftMoved",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "MissionResult",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "Status",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "Health",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                },
+                {
+                  "name": "LoadMoved",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_Request"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inbound",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "name": "LiftIN",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_LiftIN"
+            },
+            {
+              "name": "LiftOUT",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_LiftOUT"
+            },
+            {
+              "name": "NonLiftIN",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_NonLiftIN"
+            },
+            {
+              "name": "NonLiftOUT",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_NonLiftOUT"
+            },
+            {
+              "name": "Mission",
+              "tagType": "UdtInstance",
+              "typeId": "Movu/Movu_Mission"
+            },
+            {
+              "name": "Pos",
+              "tagType": "Folder",
+              "tags": [
+                {
+                  "name": "2",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_PositionState"
+                }
+              ]
+            }
           ]
         }
       ]

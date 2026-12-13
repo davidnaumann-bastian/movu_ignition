@@ -184,3 +184,21 @@ class MovuLiftOpcUnitTests(unittest.TestCase):
 			writes['[default]Movu/Inbound/Pos/2/ReplyBarcode'],
 			'SERVICE-BARCODE'
 		)
+
+	def test_packed_position_disable_preserves_other_bits(self):
+		self.values[
+			'[default]Movu/Inbound/LiftOUT/Pos_Disabled'
+		] = 0b001
+		self.service.packed_position_outputs = True
+		self.client.responses.append(Response(200, {
+			'disabled': True,
+			'barcode': 'PALLET-1'
+		}))
+
+		self.service.position_status('WH1INBLPD001003006', 2)
+
+		writes = dict(self.service.writes)
+		self.assertEqual(
+			writes['[default]Movu/Inbound/LiftOUT/Pos_Disabled'],
+			0b101
+		)

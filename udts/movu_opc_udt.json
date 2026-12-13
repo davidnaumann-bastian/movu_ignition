@@ -1,6 +1,4 @@
 {
-  "name": "_types_",
-  "tagType": "Folder",
   "tags": [
     {
       "name": "MovuOpc",
@@ -17,6 +15,10 @@
             "TagName": {
               "dataType": "String",
               "value": "Movu_LiftIN"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
             }
           },
           "tags": [
@@ -28,7 +30,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.EStopPulled"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}EStopPulled"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -41,7 +43,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.AlarmActive"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}AlarmActive"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -54,7 +56,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Validated_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Validated_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -67,7 +69,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Validated_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Validated_Failure"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -80,7 +82,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MovedToPosition_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MovedToPosition_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -93,7 +95,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MovedToPosition_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MovedToPosition_Failure"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -106,7 +108,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadReceived_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadReceived_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -119,7 +121,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadReceived_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadReceived_Failure"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -132,7 +134,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadSent_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadSent_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -145,7 +147,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadSent_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadSent_Failure"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -158,7 +160,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MissionDone_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MissionDone_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -171,7 +173,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MissionDone_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MissionDone_Failure"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -184,7 +186,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.OperatorResume"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}OperatorResume"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -197,7 +199,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadPresent"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadPresent"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -210,7 +212,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.ReadyForPickup"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}ReadyForPickup"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -223,7 +225,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.AutoMode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}AutoMode"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -236,7 +238,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.ManualMode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}ManualMode"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -249,7 +251,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.OperatorAbort"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}OperatorAbort"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -262,7 +264,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_Req"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_Req"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -275,7 +277,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_Decline"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_Decline"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -288,7 +290,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LiftStatus"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LiftStatus"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -301,7 +303,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_ReasonCode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_ReasonCode"
               },
               "documentation": "PLC-owned Movu_LiftIN member",
               "readOnly": true
@@ -314,7 +316,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Validated_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Validated_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -327,7 +329,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MovedToPosition_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MovedToPosition_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -340,7 +342,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadReceived_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadReceived_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -353,7 +355,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadSent_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadSent_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -366,7 +368,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MissionDone_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MissionDone_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -379,7 +381,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadBarcode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadBarcode"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -392,7 +394,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadCurrentBarcode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadCurrentBarcode"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -405,7 +407,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadLastSentBarcode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadLastSentBarcode"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -418,7 +420,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadCurrentPosition"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadCurrentPosition"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -431,7 +433,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadLastSentPosition"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadLastSentPosition"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver",
               "readOnly": true
@@ -448,7 +450,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -461,7 +463,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -478,7 +480,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -491,7 +493,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -504,7 +506,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -517,7 +519,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -529,7 +531,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -549,7 +551,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -562,7 +564,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -579,7 +581,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -592,7 +594,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -605,7 +607,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -618,7 +620,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -630,7 +632,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -650,7 +652,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -663,7 +665,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -680,7 +682,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -693,7 +695,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -706,7 +708,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -719,7 +721,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -731,7 +733,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -751,7 +753,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -764,7 +766,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -781,7 +783,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -794,7 +796,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -807,7 +809,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -820,7 +822,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -832,7 +834,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -852,7 +854,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -865,7 +867,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -882,7 +884,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -895,7 +897,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -908,7 +910,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -921,7 +923,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -933,7 +935,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -953,7 +955,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -966,7 +968,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -983,7 +985,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -996,7 +998,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1009,7 +1011,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1022,7 +1024,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1034,7 +1036,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1054,7 +1056,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1067,7 +1069,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1084,7 +1086,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1097,7 +1099,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1110,7 +1112,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1123,7 +1125,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1135,7 +1137,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1155,7 +1157,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1168,7 +1170,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1185,7 +1187,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1198,7 +1200,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1211,7 +1213,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1224,7 +1226,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1236,7 +1238,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1256,7 +1258,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1269,7 +1271,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1286,7 +1288,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1299,7 +1301,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1312,7 +1314,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1325,7 +1327,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1337,7 +1339,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1357,7 +1359,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1370,7 +1372,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1387,7 +1389,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1400,7 +1402,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1413,7 +1415,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1426,7 +1428,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1438,7 +1440,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1458,7 +1460,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1471,7 +1473,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1488,7 +1490,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1501,7 +1503,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1514,7 +1516,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1527,7 +1529,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1539,7 +1541,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1559,7 +1561,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1572,7 +1574,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1589,7 +1591,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1602,7 +1604,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1615,7 +1617,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1628,7 +1630,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1640,7 +1642,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1660,7 +1662,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1673,7 +1675,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1690,7 +1692,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1703,7 +1705,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1716,7 +1718,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1729,7 +1731,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1741,7 +1743,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1761,7 +1763,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1774,7 +1776,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1791,7 +1793,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1804,7 +1806,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1817,7 +1819,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1830,7 +1832,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1842,7 +1844,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1862,7 +1864,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1875,7 +1877,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1892,7 +1894,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -1905,7 +1907,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -1918,7 +1920,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -1931,7 +1933,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -1943,7 +1945,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -1963,7 +1965,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -1976,7 +1978,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -1993,7 +1995,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -2006,7 +2008,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -2019,7 +2021,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -2032,7 +2034,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -2044,7 +2046,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -2064,7 +2066,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -2077,7 +2079,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2094,7 +2096,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -2107,7 +2109,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -2120,7 +2122,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -2133,7 +2135,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -2145,7 +2147,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -2165,7 +2167,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -2178,7 +2180,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2195,7 +2197,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -2208,7 +2210,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -2221,7 +2223,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -2234,7 +2236,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -2246,7 +2248,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -2266,7 +2268,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -2279,7 +2281,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2296,7 +2298,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -2309,7 +2311,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -2322,7 +2324,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -2335,7 +2337,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -2347,7 +2349,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -2367,7 +2369,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "0 None, 1 Empty, 2 Occupied, 3 Faulted, 4 Mismatch",
                   "readOnly": true
@@ -2380,7 +2382,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2397,7 +2399,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PosDir.HMI_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PosDir{MemberSeparator}HMI_Disable"
                       },
                       "documentation": "HMI-owned disable source",
                       "readOnly": true
@@ -2410,7 +2412,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PosDir.CNV_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PosDir{MemberSeparator}CNV_Disable"
                       },
                       "documentation": "Conveyor-owned disable source",
                       "readOnly": true
@@ -2423,7 +2425,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PosDir.AOR_Disable"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PosDir{MemberSeparator}AOR_Disable"
                       },
                       "documentation": "AOR-owned disable source",
                       "readOnly": true
@@ -2436,7 +2438,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PosDir.MOV_SendReq"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PosDir{MemberSeparator}MOV_SendReq"
                       },
                       "documentation": "Integration-owned direction request"
                     },
@@ -2448,7 +2450,7 @@
                       "opcServer": "Ignition OPC UA Server",
                       "opcItemPath": {
                         "bindType": "parameter",
-                        "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PosDir.MOV_SendDirection"
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PosDir{MemberSeparator}MOV_SendDirection"
                       },
                       "documentation": "1 Inbound, 2 Outbound"
                     }
@@ -2469,6 +2471,10 @@
             "TagName": {
               "dataType": "String",
               "value": "Movu_LiftOUT"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
             }
           },
           "tags": [
@@ -2480,7 +2486,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MissionReady"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MissionReady"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2492,7 +2498,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Busy"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Busy"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2504,7 +2510,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Done"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Done"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2516,7 +2522,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Error"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2528,7 +2534,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.WaitingForOperator"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}WaitingForOperator"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2540,7 +2546,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.CommOK"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CommOK"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2552,7 +2558,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.ServiceHealthy"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}ServiceHealthy"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2564,7 +2570,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMovedPrompt"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMovedPrompt"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2576,7 +2582,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_Done"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_Done"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2588,7 +2594,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_Failure"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_Failure"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2600,7 +2606,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.IntegrationHeartbeat"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}IntegrationHeartbeat"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2612,7 +2618,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Phase"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Phase"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2624,7 +2630,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.HandlingType"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}HandlingType"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2636,7 +2642,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LastReason"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LastReason"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2648,7 +2654,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestKind"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestKind"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2660,7 +2666,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestLevel"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestLevel"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2672,7 +2678,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestPosIdx"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestPosIdx"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2684,7 +2690,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestPos"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestPos"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2696,7 +2702,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestSide"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestSide"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2708,7 +2714,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestMode"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestMode"
               },
               "documentation": "Integration-owned Movu_LiftOUT member"
             },
@@ -2720,7 +2726,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.MissionId"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MissionId"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2732,7 +2738,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Destination"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Destination"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2744,7 +2750,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.IntendedDelivery"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}IntendedDelivery"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2756,7 +2762,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LoadMoved_Error"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LoadMoved_Error"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2768,7 +2774,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.LastMessage"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}LastMessage"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2780,7 +2786,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.DestLiftId"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}DestLiftId"
               },
               "documentation": "Logix STRING mapping must be confirmed in the selected driver"
             },
@@ -2792,7 +2798,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Pos_Disabled"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos_Disabled"
               },
               "documentation": "Logix BOOL[32] arrives as a packed DWORD; slot bit k"
             },
@@ -2804,7 +2810,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Pos_AutoOK"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos_AutoOK"
               },
               "documentation": "Logix BOOL[32] arrives as a packed DWORD; slot bit k"
             }
@@ -2821,6 +2827,10 @@
             "TagName": {
               "dataType": "String",
               "value": "Movu_NonLiftIN"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
             }
           },
           "tags": [
@@ -2836,7 +2846,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -2849,7 +2859,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[0].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[0]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2868,7 +2878,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -2881,7 +2891,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[1].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[1]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2900,7 +2910,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -2913,7 +2923,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[2].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[2]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2932,7 +2942,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -2945,7 +2955,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[3].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[3]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2964,7 +2974,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -2977,7 +2987,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[4].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[4]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -2996,7 +3006,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3009,7 +3019,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[5].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[5]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3028,7 +3038,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3041,7 +3051,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[6].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[6]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3060,7 +3070,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3073,7 +3083,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[7].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[7]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3092,7 +3102,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3105,7 +3115,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[8].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[8]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3124,7 +3134,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3137,7 +3147,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[9].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[9]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3156,7 +3166,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3169,7 +3179,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[10].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[10]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3188,7 +3198,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3201,7 +3211,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[11].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[11]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3220,7 +3230,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3233,7 +3243,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[12].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[12]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3252,7 +3262,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3265,7 +3275,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[13].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[13]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3284,7 +3294,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3297,7 +3307,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[14].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[14]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3316,7 +3326,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3329,7 +3339,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[15].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[15]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3348,7 +3358,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3361,7 +3371,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[16].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[16]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3380,7 +3390,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3393,7 +3403,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[17].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[17]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3412,7 +3422,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3425,7 +3435,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[18].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[18]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3444,7 +3454,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3457,7 +3467,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[19].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[19]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3476,7 +3486,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[20].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[20]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3489,7 +3499,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[20].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[20]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3508,7 +3518,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[21].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[21]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3521,7 +3531,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[21].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[21]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3540,7 +3550,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[22].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[22]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3553,7 +3563,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[22].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[22]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3572,7 +3582,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[23].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[23]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3585,7 +3595,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[23].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[23]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3604,7 +3614,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[24].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[24]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3617,7 +3627,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[24].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[24]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3636,7 +3646,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[25].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[25]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3649,7 +3659,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[25].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[25]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3668,7 +3678,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[26].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[26]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3681,7 +3691,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[26].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[26]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3700,7 +3710,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[27].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[27]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3713,7 +3723,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[27].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[27]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3732,7 +3742,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[28].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[28]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3745,7 +3755,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[28].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[28]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3764,7 +3774,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[29].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[29]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3777,7 +3787,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[29].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[29]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3796,7 +3806,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[30].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[30]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3809,7 +3819,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[30].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[30]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3828,7 +3838,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[31].PositionStatus"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[31]{MemberSeparator}PositionStatus"
                   },
                   "documentation": "PLC-owned non-lift position status",
                   "readOnly": true
@@ -3841,7 +3851,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.Pos[31].Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Pos[31]{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -3861,6 +3871,10 @@
             "TagName": {
               "dataType": "String",
               "value": "Movu_NonLiftOUT"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
             }
           },
           "tags": [
@@ -3872,7 +3886,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.CommOK"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CommOK"
               },
               "documentation": "Integration-owned status"
             },
@@ -3884,7 +3898,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.ServiceHealthy"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}ServiceHealthy"
               },
               "documentation": "Integration-owned status"
             },
@@ -3896,7 +3910,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.IntegrationHeartbeat"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}IntegrationHeartbeat"
               },
               "documentation": "Integration-owned liveness toggle"
             },
@@ -3908,7 +3922,7 @@
               "opcServer": "Ignition OPC UA Server",
               "opcItemPath": {
                 "bindType": "parameter",
-                "binding": "ns=1;s=[{Device}]{TagName}.Disabled"
+                "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Disabled"
               },
               "documentation": "Logix BOOL[32] arrives as a packed DWORD; position bit k"
             }
@@ -3925,6 +3939,10 @@
             "TagName": {
               "dataType": "String",
               "value": "Conv01_MovuIO"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
             }
           },
           "tags": [
@@ -3940,7 +3958,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.Full"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}Full"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -3953,7 +3971,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.PalletPresent"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}PalletPresent"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -3966,7 +3984,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.Fault"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}Fault"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -3979,7 +3997,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.AutoMode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}AutoMode"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -3992,7 +4010,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.MoveActive"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}MoveActive"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4005,7 +4023,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.MovuAlive"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}MovuAlive"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4018,7 +4036,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.SlotID"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}SlotID"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4031,7 +4049,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.LastScanPoint"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}LastScanPoint"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4044,7 +4062,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.ResetSeq"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}ResetSeq"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4057,7 +4075,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.RecordSlot"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}RecordSlot"
                   },
                   "documentation": "PLC-owned zone CNV member",
                   "readOnly": true
@@ -4070,7 +4088,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.ZoneID"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}ZoneID"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -4083,7 +4101,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.Barcode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}Barcode"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -4096,7 +4114,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.CNV.Destination"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}CNV{MemberSeparator}Destination"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver",
                   "readOnly": true
@@ -4115,7 +4133,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.Fault"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}Fault"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4127,7 +4145,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.AutoReset"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}AutoReset"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4139,7 +4157,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.Heartbeat"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}Heartbeat"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4151,7 +4169,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.ResetAck"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}ResetAck"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4163,7 +4181,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.TimeoutMs"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}TimeoutMs"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4175,7 +4193,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.FaultCode"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}FaultCode"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4187,7 +4205,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.RecordSeq"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}RecordSeq"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4199,7 +4217,7 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.RecordSlot"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}RecordSlot"
                   },
                   "documentation": "Integration-owned zone MOV member"
                 },
@@ -4211,9 +4229,941 @@
                   "opcServer": "Ignition OPC UA Server",
                   "opcItemPath": {
                     "bindType": "parameter",
-                    "binding": "ns=1;s=[{Device}]{TagName}.MOV.FaultText"
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}MOV{MemberSeparator}FaultText"
                   },
                   "documentation": "Logix STRING mapping must be confirmed in the selected driver"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MovuOpc_PalletTrack",
+          "tagType": "UdtType",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "MovuPLC"
+            },
+            "TagName": {
+              "dataType": "String",
+              "value": "PalletTrack"
+            },
+            "MemberSeparator": {
+              "dataType": "String",
+              "value": "."
+            }
+          },
+          "tags": [
+            {
+              "name": "Movu",
+              "tagType": "Folder",
+              "tags": [
+                {
+                  "name": "OwnerPlc",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "opc",
+                  "opcServer": "Ignition OPC UA Server",
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}OwnerPlc"
+                  },
+                  "documentation": "Controller ownership index"
+                },
+                {
+                  "name": "XferSeq",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "opc",
+                  "opcServer": "Ignition OPC UA Server",
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}XferSeq"
+                  },
+                  "documentation": "Transfer ownership sequence"
+                },
+                {
+                  "name": "LastSentPosition",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "opc",
+                  "opcServer": "Ignition OPC UA Server",
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}LastSentPosition"
+                  },
+                  "documentation": "Last position reported for this pallet"
+                },
+                {
+                  "name": "LastSentBarcode",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "opc",
+                  "opcServer": "Ignition OPC UA Server",
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}LastSentBarcode"
+                  },
+                  "documentation": "Last barcode reported for this pallet"
+                },
+                {
+                  "name": "Last",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}Ok"
+                      },
+                      "documentation": "Last pallet-related call succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}Route"
+                      },
+                      "documentation": "Last route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}Class"
+                      },
+                      "documentation": "Last result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}Http"
+                      },
+                      "documentation": "Last HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Last error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Last{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route0",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 0 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[0]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route1",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 1 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[1]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route2",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 2 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[2]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route3",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 3 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[3]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route4",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 4 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[4]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route5",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 5 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[5]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route6",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 6 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[6]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route7",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 7 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[7]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route8",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 8 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[8]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
+                },
+                {
+                  "name": "Route9",
+                  "tagType": "Folder",
+                  "tags": [
+                    {
+                      "name": "Ok",
+                      "tagType": "AtomicTag",
+                      "dataType": "Boolean",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}Ok"
+                      },
+                      "documentation": "Route 9 succeeded"
+                    },
+                    {
+                      "name": "Route",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}Route"
+                      },
+                      "documentation": "Route number"
+                    },
+                    {
+                      "name": "Class",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}Class"
+                      },
+                      "documentation": "Result class"
+                    },
+                    {
+                      "name": "Http",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}Http"
+                      },
+                      "documentation": "HTTP status"
+                    },
+                    {
+                      "name": "ErrorCode",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}ErrorCode"
+                      },
+                      "documentation": "Error code"
+                    },
+                    {
+                      "name": "Count",
+                      "tagType": "AtomicTag",
+                      "dataType": "Int4",
+                      "valueSource": "opc",
+                      "opcServer": "Ignition OPC UA Server",
+                      "opcItemPath": {
+                        "bindType": "parameter",
+                        "binding": "ns=1;s=[{Device}]{TagName}{MemberSeparator}Movu{MemberSeparator}Route[9]{MemberSeparator}Count"
+                      },
+                      "documentation": "Call count"
+                    }
+                  ]
                 }
               ]
             }

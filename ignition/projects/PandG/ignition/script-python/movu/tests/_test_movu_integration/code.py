@@ -9,13 +9,16 @@ from movu.movu_lift_opc_service import MovuLiftOpcService
 class MovuMockoonIntegrationTests(unittest.TestCase):
 	def setUp(self):
 		self.client = MovuLiftClient(
-			base_url='http://localhost:3006',
+			base_url='http://pandg-mockoon:3006',
 			lift_identifier='WH1INBLFT001'
 		)
 		self.service = MovuLiftOpcService(
 			self.client,
 			area='Inbound',
-			channel='Channel1'
+			channel='Channel1',
+			tag_root='Movu',
+			plc_tag_root='Movu',
+			packed_position_outputs=False
 		)
 		self.lift_in = '[default]Movu/Inbound/LiftIN'
 		self._write([
@@ -162,3 +165,19 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 				barcode=''
 			)
 		)
+
+
+class MovuLivePlcIntegrationTests(unittest.TestCase):
+	def test_pallet_track_is_readable_from_real_controller(self):
+		paths = [
+			'[default]MovuOpc/Inbound/PalletTrack/Movu/OwnerPlc',
+			'[default]MovuOpc/Inbound/PalletTrack/Movu/XferSeq',
+			'[default]MovuOpc/Inbound/PalletTrack/Movu/LastSentBarcode'
+		]
+		values = system.tag.readBlocking(paths)
+		bad_paths = [
+			path
+			for path, value in zip(paths, values)
+			if not value.quality.isGood()
+		]
+		self.assertEqual([], bad_paths)

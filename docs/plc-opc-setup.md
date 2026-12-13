@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This guide connects a controller imported from the Movu handoff package to the
-OPC-backed Ignition UDT definitions:
+This guide connects a controller imported from the repository-local Movu PLC
+package to the OPC-backed Ignition UDT definitions:
 
 - `udts/movu_opc_udt.json`
 - `udts/movu_opc_instances.json`
@@ -14,8 +14,10 @@ controller connection.
 
 ## PLC prerequisites
 
-Use the files in the handoff package's `plc-package` directory. The package was
+Use the files under [`plc-package`](../plc-package/). The package was
 generated for Studio 5000 SoftwareRevision 38.02 and controller revision 38.11.
+The copied package includes its original `IMPORT_README.md` and `MANIFEST.json`;
+verify the files against the manifest before importing them into Studio.
 
 The primary interface UDTs are:
 
@@ -62,6 +64,16 @@ program-scope `Machine_*` placeholders is not a reliable external interface.
 The smaller UDT files carry their dependencies. If a duplicate package string
 or Movu type is offered during import, use **Use Existing** unless the imported
 Movu type is known to be an older package revision that must be upgraded.
+
+The repository-local package contains:
+
+- 17 interface/component UDT files
+- `components/UDT_PalletTrack_DATA.L5X`
+- `components/AOI_PalletCnvrZone_AOI.L5X`
+- `programs/MovuExample_Lift.L5X`
+- `programs/MovuExample_NonLift.L5X`
+- original `IMPORT_README.md`
+- original `MANIFEST.json`
 
 ## 2. Create the controller-scope interface tags
 
@@ -134,7 +146,8 @@ interface.
 
 1. Add an Allen-Bradley Logix driver device in the Gateway.
 2. Connect it to the controller IP address.
-3. Give the device a stable name, for example `MovuPLC`.
+3. Give the device a stable name, for example `MovuPLC`. The configured site
+   controller is `10.39.60.78`.
 4. Confirm that the OPC browser shows controller tags in this form:
 
 ```text
@@ -143,6 +156,7 @@ interface.
 [MovuPLC]Movu_NonLiftIN
 [MovuPLC]Movu_NonLiftOUT
 [MovuPLC]Conv01_MovuIO
+[MovuPLC]PalletTrack
 ```
 
 The generated UDT resolves these to OPC item paths such as:
@@ -151,6 +165,7 @@ The generated UDT resolves these to OPC item paths such as:
 ns=1;s=[MovuPLC]Movu_LiftIN.AutoMode
 ns=1;s=[MovuPLC]Movu_LiftOUT.Phase
 ns=1;s=[MovuPLC]Conv01_MovuIO.CNV.MovuAlive
+ns=1;s=[MovuPLC]PalletTrack.Movu.LastSentBarcode
 ```
 
 Browse the exact item paths before using the instance. If the driver displays a
@@ -162,7 +177,8 @@ binding in the UDT definition once and then update/recreate its instances.
 Perform the imports at the root of the default tag provider:
 
 1. In **UDT Definitions**, import `movu_opc_udt.json`. This creates definitions
-   below `_types_/MovuOpc`.
+   below `_types_/MovuOpc`. The export uses the standard Ignition `tags` root
+   and contains exactly one `MovuOpc` folder.
 2. On the **Tags** tab, import `movu_opc_instances.json`.
 3. Open each UDT instance and set these parameters:
 
@@ -170,17 +186,48 @@ Perform the imports at the root of the default tag provider:
 | --- | --- | --- |
 | `Device` | `MovuPLC` | Ignition Logix device name |
 | `TagName` | `Movu_LiftIN` | Controller-scope PLC tag |
+| `MemberSeparator` | `.` | Logix member separator |
 
 The supplied instance assumes:
 
 ```text
 Device = MovuPLC
+MemberSeparator = .
 LiftIN TagName = Movu_LiftIN
 LiftOUT TagName = Movu_LiftOUT
 Zone TagName = Conv01_MovuIO
 ```
 
-Duplicate the instance per lift/area and change only `Device` and `TagName`.
+Duplicate the instance per lift/area and change `Device`, `TagName`, and
+`MemberSeparator` as required.
+
+If an older export was previously imported, delete the empty `MovuOpc/Inbound`
+and `MovuOpc/Inbound/Zone` folders first. Also check for and delete an
+accidental nested `_types_/MovuOpc/MovuOpc` definition folder. Then import the
+definition file, wait for the UDT members to appear, and only afterward import
+the instance file with `MergeOverwrite` or `Overwrite`.
+
+Keep the PLC OPC instances and internal gateway state in separate roots.
+Instantiate the service with `tag_root="Movu"` for internal mission/channel
+state and `plc_tag_root="MovuOpc"` for the PLC boundary. The service preserves
+the other packed-array bits when changing an individual position-disable bit.
+
+The configured `MovuPLC` device uses the Allen-Bradley Logix Driver and
+connects to `10.39.60.78`. The controller's `PalletTrack` tag is controller
+scope and is mapped directly by `MovuOpc_PalletTrack`. Its `Movu` member is at
+`PalletTrack.Movu`, not `PalletTrack.DATA[k].Movu`.
+
+`movu_mocks/movu_opc_program.csv` remains available to build an optional
+Programmable Device Simulator, but it is not the active PLC connection.
+
+For another PLC:
+
+1. Create or rename the Logix device to `MovuPLC`, or set the `Device`
+   parameter to the actual device name.
+2. Confirm the PLC address and, if needed, slot/connection path.
+3. Keep `MemberSeparator` as `.` for the Logix driver.
+4. Confirm the exact browsed Logix item paths.
+5. Use [the setup checks](#8-commissioning-checks).
 
 ## 7. Driver-specific caveats
 

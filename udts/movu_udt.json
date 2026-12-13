@@ -1,117 +1,552 @@
 {
-  "name": "_types_",
-  "tagType": "Folder",
   "tags": [
     {
-      "name": "Movu",
+      "name": "_types_",
       "tagType": "Folder",
       "tags": [
         {
-          "name": "Movu_ChannelState",
-          "tagType": "UdtType",
+          "name": "Movu",
+          "tagType": "Folder",
           "tags": [
-            {"name": "CommOK", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "ServiceHealthy", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true}
-          ]
-        },
-        {
-          "name": "Movu_Mission",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "Owner", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "MissionId", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "Destination", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "IntendedDelivery", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "HandlingType", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "LastCheckpoint", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "ValidationFailures", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true}
-          ]
-        },
-        {
-          "name": "Movu_PosDir",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "HMI_Disable", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "CNV_Disable", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "AOR_Disable", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "MOV_SendReq", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "MOV_SendDirection", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true}
-          ]
-        },
-        {
-          "name": "Movu_PosIN",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "PositionStatus", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true},
-            {"name": "Barcode", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "PosDir", "tagType": "UdtInstance", "typeId": "Movu/Movu_PosDir"}
-          ]
-        },
-        {
-          "name": "Movu_LiftIN",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "LiftStatus", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true},
-            {"name": "EStopPulled", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "AlarmActive", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "AutoMode", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "ManualMode", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "ReadyForPickup", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "LoadPresent", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "LoadBarcode", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "PALLET-1", "enabled": true},
-            {"name": "MovedToPosition_Req", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "MovedToPosition_Failure", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "MovedToPosition_Error", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "LoadReceived_Failure", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "LoadReceived_Error", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "LoadSent_Failure", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "LoadSent_Error", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "MissionDone_Failure", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "MissionDone_Error", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "LoadCurrentPosition", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "WH1INBLPD001003006", "enabled": true},
-            {"name": "LoadCurrentBarcode", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "PALLET-1", "enabled": true},
-            {"name": "LoadMoved_ReasonCode", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true},
-            {"name": "Pos2", "tagType": "UdtInstance", "typeId": "Movu/Movu_PosIN"}
-          ]
-        },
-        {
-          "name": "Movu_NonLiftIN",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "Pos0", "tagType": "UdtInstance", "typeId": "Movu/Movu_PosIN"}
-          ]
-        },
-        {
-          "name": "Movu_LiftOUT",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "ServiceHealthy", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "CommOK", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "MissionReady", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "Phase", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "LastMessage", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "LastReason", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "Pos_Disabled2", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true}
-          ]
-        },
-        {
-          "name": "Movu_NonLiftOUT",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "ServiceHealthy", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "CommOK", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": true, "enabled": true},
-            {"name": "Disabled0", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true}
-          ]
-        },
-        {
-          "name": "Movu_PositionState",
-          "tagType": "UdtType",
-          "tags": [
-            {"name": "ServiceDisabled", "tagType": "AtomicTag", "dataType": "Boolean", "valueSource": "memory", "value": false, "enabled": true},
-            {"name": "ReplyBarcode", "tagType": "AtomicTag", "dataType": "String", "valueSource": "memory", "value": "", "enabled": true},
-            {"name": "State", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 0, "enabled": true},
-            {"name": "CurrentDirection", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true},
-            {"name": "TargetDirection", "tagType": "AtomicTag", "dataType": "Int4", "valueSource": "memory", "value": 1, "enabled": true}
+            {
+              "name": "Movu_ChannelState",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "CommOK",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "ServiceHealthy",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_Mission",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "Owner",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "MissionId",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "Destination",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "IntendedDelivery",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "HandlingType",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "LastCheckpoint",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "ValidationFailures",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_PosDir",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "HMI_Disable",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "CNV_Disable",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "AOR_Disable",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "MOV_SendReq",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "MOV_SendDirection",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_PosIN",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "PositionStatus",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                },
+                {
+                  "name": "Barcode",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "PosDir",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_PosDir"
+                }
+              ]
+            },
+            {
+              "name": "Movu_LiftIN",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "LiftStatus",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                },
+                {
+                  "name": "EStopPulled",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "AlarmActive",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "AutoMode",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "ManualMode",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "ReadyForPickup",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "LoadPresent",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "LoadBarcode",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "PALLET-1",
+                  "enabled": true
+                },
+                {
+                  "name": "MovedToPosition_Req",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "MovedToPosition_Failure",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "MovedToPosition_Error",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "LoadReceived_Failure",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "LoadReceived_Error",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "LoadSent_Failure",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "LoadSent_Error",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "MissionDone_Failure",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "MissionDone_Error",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "LoadCurrentPosition",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "WH1INBLPD001003006",
+                  "enabled": true
+                },
+                {
+                  "name": "LoadCurrentBarcode",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "PALLET-1",
+                  "enabled": true
+                },
+                {
+                  "name": "LoadMoved_ReasonCode",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                },
+                {
+                  "name": "Pos2",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_PosIN"
+                }
+              ]
+            },
+            {
+              "name": "Movu_NonLiftIN",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "Pos0",
+                  "tagType": "UdtInstance",
+                  "typeId": "Movu/Movu_PosIN"
+                }
+              ]
+            },
+            {
+              "name": "Movu_LiftOUT",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "ServiceHealthy",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "CommOK",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "MissionReady",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "Phase",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "LastMessage",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "LastReason",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "Pos_Disabled2",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_NonLiftOUT",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "ServiceHealthy",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "CommOK",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": true,
+                  "enabled": true
+                },
+                {
+                  "name": "Disabled0",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_PositionState",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "name": "ServiceDisabled",
+                  "tagType": "AtomicTag",
+                  "dataType": "Boolean",
+                  "valueSource": "memory",
+                  "value": false,
+                  "enabled": true
+                },
+                {
+                  "name": "ReplyBarcode",
+                  "tagType": "AtomicTag",
+                  "dataType": "String",
+                  "valueSource": "memory",
+                  "value": "",
+                  "enabled": true
+                },
+                {
+                  "name": "State",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 0,
+                  "enabled": true
+                },
+                {
+                  "name": "CurrentDirection",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                },
+                {
+                  "name": "TargetDirection",
+                  "tagType": "AtomicTag",
+                  "dataType": "Int4",
+                  "valueSource": "memory",
+                  "value": 1,
+                  "enabled": true
+                }
+              ]
+            },
+            {
+              "name": "Movu_Request",
+              "tagType": "UdtType",
+              "tags": [
+                {
+                  "dataType": "String",
+                  "enabled": true,
+                  "name": "Requester",
+                  "tagType": "AtomicTag",
+                  "value": "",
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "Int4",
+                  "enabled": true,
+                  "name": "Priority",
+                  "tagType": "AtomicTag",
+                  "value": 5,
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "String",
+                  "enabled": true,
+                  "name": "Resource",
+                  "tagType": "AtomicTag",
+                  "value": "",
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "Boolean",
+                  "enabled": true,
+                  "name": "Req",
+                  "tagType": "AtomicTag",
+                  "value": false,
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "Int4",
+                  "enabled": true,
+                  "name": "State",
+                  "tagType": "AtomicTag",
+                  "value": 0,
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "Int4",
+                  "enabled": true,
+                  "name": "HttpStatus",
+                  "tagType": "AtomicTag",
+                  "value": 0,
+                  "valueSource": "memory"
+                },
+                {
+                  "dataType": "String",
+                  "enabled": true,
+                  "name": "Reply",
+                  "tagType": "AtomicTag",
+                  "value": "",
+                  "valueSource": "memory"
+                }
+              ]
+            }
           ]
         }
       ]
