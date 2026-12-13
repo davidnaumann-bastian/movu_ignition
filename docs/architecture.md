@@ -223,6 +223,143 @@ Typical route-specific behavior:
   state.
 - A 422 grant refusal maps `Fault` to 1 and `Hold` to 2 in `LastReason`.
 
+## End-to-end request catalog
+
+### Direction of initiation
+
+Neither the PLC nor the Movu service opens an HTTP connection in this
+architecture. Ignition is the only HTTP sender:
+
+- A **PLC request** is represented by PLC-owned permissives, status members, or
+  held request bits in `LiftIN`, `NonLiftIN`, `PosDir`, or zone `CNV`.
+- Ignition observes or polls that state, creates a `Movu_Request`, sends the
+  corresponding HTTP request, and consumes the response.
+- A **Movu request or decision** is carried in the HTTP response to an Ignition
+  call. Ignition converts it to Ignition-owned mission state and then to
+  `LiftOUT`, `NonLiftOUT`, `PosDir.MOV_*`, or zone `MOV` members.
+- There are no inbound Movu webhooks or asynchronous Movu-to-PLC calls in the
+  current design.
+
+The request catalog below describes the intended production path. The
+**Runtime status** column identifies what the repository currently wires.
+“Adapter” means `MovuLiftClient` and `MovuLiftOpcService` can build and map the
+call, but do not by themselves provide scheduling or state-machine
+orchestration.
+
+| Request or decision | Business initiator and trigger | Ignition route and key source data | Movu response | PLC-facing completion | Runtime status |
+| --- | --- | --- | --- | --- | --- |
+| Ask Movu for a pickup mission | PLC pickup grant: automatic mode, ready for pickup, stopped/healthy, no load, no active mission | `POST /lift-pickup`; lift identifier; the client sends an empty barcode | `200` mission: `missionId`, `destination`, `intendedDelivery`, `handlingType`; `422` `Fault` or `Hold` | Store the mission, validate it, then publish `MissionReady`, `MissionId`, destination, handling type, and `Phase` to `LiftOUT`. Refusal updates `LastReason`/`LastMessage` and is repolled after the configured delay | Timer-gated adapter is wired; full mission leg is not |
+| Ask Movu for a delivery mission | PLC is carrying a known load and the delivery grant holds | `POST /lift-delivery`; barcode from `LiftIN/LoadBarcode` and lift identifier | Same mission response as pickup | Same mission publication path, with mission owner marked Delivery | Adapter is implemented; no delivery timer or full hand-over sequence |
+| Validate an issued mission | Ignition after mission receipt and structural/runtime checks; the PLC contract also supplies `Validated_Req` with `Validated_Failure` and `Validated_Error` | `POST /mission-validation`; internal `MissionId` and `Destination`; result `Success` or `Failure` plus error details | Normally `200`; the request has no mission body in its success response | On a completed report, advance `Phase`; on failure enter error phase, set `WaitingForOperator`, and wait for `OperatorResume` | Adapter is implemented. The bench worker raises it immediately after pickup/delivery success; the full PLC-held `Validated_Req` handshake is not wired |
+| Report lift movement | PLC holds `MovedToPosition_Req`; it may also hold `MovedToPosition_Failure` and `MovedToPosition_Error` | `POST /lift-moved`; internal mission ID/destination; failure produces error code 9053 and the PLC error text | `200` acknowledges the checkpoint | Advance `Phase` only after the report succeeds. On failure, enter the operator-wait path; the bit may be raised more than once in one mission | Adapter and rising tag-change raiser are wired; phase/state-machine acknowledgement is not |
+| Report receipt, transfer, or final mission result | PLC holds `LoadReceived_Req`, `LoadSent_Req`, and finally `MissionDone_Req`; each has failure/error companions | `POST /mission-result`; mission ID/destination. When the final report is due, the first active failure wins in order: LoadReceived, LoadSent, MissionDone | `200` acknowledges the mission result | Advance through the remaining phase after each service report; after `MissionDone` success, clear mission ownership and return `Phase` to idle | Only the `MissionDone_Req` rising-event path and adapter are wired. The full leg aggregation/state machine is not |
+| Report an operator-confirmed manual move | Ignition first detects that current barcode/position differ from the pallet record's last reported values and sets `LiftOUT/LoadMovedPrompt`; operator chooses Yes with `LoadMoved_Req` or No with `LoadMoved_Decline` | `POST /lift-load-moved`; `LoadCurrentBarcode`, `LoadCurrentPosition`, and reason `ManualMove`; pallet reference is used for the local pallet-record update, not sent in the JSON body | `200`, or `422` with refusal reason/message | Yes: set `LoadMoved_Done` on success or `LoadMoved_Failure`/`LoadMoved_Error` on failure. No: clear the prompt without an HTTP call. Update the pallet record's last-sent barcode and position only after success | Adapter and direct rising raiser are wired; prompt, pallet-record, acknowledgement, and decline state machine are not |
+| Report lift state | A lift status change or integration timer decides the lift is enabled/disabled and supplies an optional message | `POST /lift-state-changed`; lift identifier, `enabled`, optional `message` | `200` acknowledges; a `422` may refuse the requested state | Publish any resulting status, diagnostic, and retry state in Ignition-owned outputs; no direct PLC request bit is currently defined | Client route is implemented but it has no trigger, no OPC adapter method, and no worker dispatch |
+| Publish lift status heartbeat | Ignition status timer, every configured heartbeat interval | `POST /lift-status-update`; map PLC `LiftStatus` 1/2/3 to `Stopped`/`Running`/`Faulted`, plus `EStopPulled` and `AlarmActive` | `200` means the snapshot was accepted | Update communication health and request diagnostics. PLC health is reflected by `CommOK`, separate from service health and integration liveness | Fully wired to the bench request timer and worker |
+| Check Movu service health | Ignition health timer, independent of PLC readiness | `GET /health` | `2xx` with health JSON, or a failed status | Write channel `State/ServiceHealthy` and PLC `LiftOUT/ServiceHealthy` | Fully wired to the bench request timer and worker |
+| Publish position status | Ignition poll scheduler selects a lift, non-lift, or zone position when its due time arrives | `POST /position-status`; position name, mapped status, barcode, and lift identifier where applicable. Lift/non-lift map 1/2/3/4 to `Empty`/`Occupied`/`Faulted`/`Mismatch`; zone status is supplied by zone logic | `200` with `disabled` and optional barcode | Write the returned `disabled` bit to `LiftOUT/Pos_Disabled`, `NonLiftOUT/Disabled`, or the zone position output, and store the reply barcode internally. A bad or stale reply must not overwrite the last valid PLC state | Adapter is implemented; poll scheduling, zone mapping, stale-data gate, and output-state machines are not |
+| Change position direction or enabled state | Operator/HMI request, mission validation, communication return, PLC disable-source change, zone reset/restore, or an explicit `PosDir.MOV_SendReq` | `POST /position-state-changed`; position, direction `Inbound`/`Outbound`, and `enabled = not(HMI_Disable or CNV_Disable or AOR_Disable)` | `200` accepts; `422 Hold` means retry/wait; other non-2xx results fault the synchronization | Set `MOV_SendDone`, `MOV_SendResult`, and `MOV_SendHttpStatus`; continue the direction state machine. If accepted, hold `MOV_To_CNV.RequestActive`, wait for conveyor/AOR acknowledgements when required, flip direction, and release. On refusal or fault, publish `MOV_Ack`/`MOV_Fault` and error text and restore safely | Adapter is implemented; the full sender and direction state machine are not |
+
+The routes with no HTTP body on success (`mission-validation`, `lift-moved`,
+`mission-result`, `lift-load-moved`, `lift-state-changed`,
+`lift-status-update`, and `position-state-changed`) use the HTTP status as the
+service acknowledgement. Mission grants and `position-status` additionally
+depend on required JSON response members; the adapter rejects malformed
+successful responses rather than silently treating them as commands.
+
+### Movu mission sequence through the PLC
+
+The complete mission is a round trip. The API call that grants a mission is not
+the PLC command acknowledgement, and a PLC step bit is not an HTTP
+acknowledgement.
+
+```mermaid
+sequenceDiagram
+    participant PLC as PLC / LiftIN
+    participant O as Ignition mission leg
+    participant Q as Per-channel worker
+    participant M as Movu service
+
+    PLC->>O: Grant permissives hold (pickup) or load/barcode and grant hold (delivery)
+    O->>Q: Prepare and raise grant request
+    Q->>M: POST lift-pickup or lift-delivery
+    M-->>Q: Mission JSON or 422 Fault/Hold
+    Q-->>O: Request result
+
+    alt Mission granted
+        O->>O: Validate mission, destination, handling type, and stale position data
+        O->>PLC: MissionReady + mission fields + Phase = validation/command phase
+        PLC->>O: Validated_Req + failure/error level
+        O->>Q: POST mission-validation
+        Q->>M: Send checkpoint
+        M-->>Q: Acknowledge
+        Q-->>O: Completed report
+        O->>PLC: Change Phase to next step
+
+        PLC->>O: MovedToPosition_Req + result levels
+        O->>Q: POST lift-moved
+        Q->>M: Send checkpoint
+        M-->>Q: Acknowledge
+        Q-->>O: Completed report
+        O->>PLC: Change Phase to load-transfer step
+
+        PLC->>O: LoadReceived / LoadSent held result
+        PLC->>O: MissionDone_Req + result levels
+        O->>Q: POST mission-result with first failure, if any
+        Q->>M: Send final result
+        M-->>Q: Acknowledge
+        Q-->>O: Completed report
+        O->>PLC: Clear mission ownership and return Phase to idle
+    else Mission refused
+        O->>PLC: LastReason = Fault/Hold, LastMessage
+        O->>O: Retry pickup/delivery only at the configured grant interval
+    else Checkpoint failed or report call failed
+        O->>PLC: Phase = 4 and WaitingForOperator = 1
+        PLC->>O: OperatorResume or OperatorAbort pulse
+    end
+```
+
+For this handshake, `Phase` is the only machine-side acknowledgement of a
+reported step. Ignition must not write or clear PLC-owned `_Req`, `_Failure`,
+or `_Error` members. The PLC holds a step answer until it sees the `Phase`
+change. `Validated_Req`, `MovedToPosition_Req`, and `MissionDone_Req` are
+therefore level-completion handshakes, while `OperatorResume`,
+`OperatorAbort`, and `LoadMoved_Decline` are pulse/edge inputs whose tag-group
+rate and pulse width must be commissioned.
+
+### Movu position decisions returned to the PLC
+
+Two Movu replies affect equipment availability:
+
+1. `position-status` is a PLC-to-Movu snapshot. Movu's response contains the
+   authoritative `disabled` decision for that position. Ignition writes that
+   bit to `LiftOUT/Pos_Disabled`, `NonLiftOUT/Disabled`, or the corresponding
+   zone output. It also stores the response barcode for mismatch diagnosis.
+2. `position-state-changed` is an Ignition request to make the position's
+   direction/enabled state known to Movu. The `200` or `422 Hold` reply controls
+   whether the direction-change machine can continue to conveyor/AOR
+   handshakes, retry, fault, or restore.
+
+The two calls must not be confused: `position-status` asks Movu to evaluate
+equipment occupancy/status and returns `disabled`;
+`position-state-changed` asks Movu to acknowledge a direction/availability
+change and returns only an HTTP acknowledgement.
+
+### Lift and service liveness
+
+There are three different PLC-visible conditions:
+
+| Condition | Source | Meaning |
+| --- | --- | --- |
+| `IntegrationHeartbeat` | Ignition writer toggles a PLC output level | Proves the integration layer is alive. A PLC watchdog faults when the level stops changing |
+| `CommOK` | Aggregated HTTP/request result state | Indicates communication requests are succeeding; planned behavior clears it at the first failed outstanding request and restores it after all failed requests recover |
+| `ServiceHealthy` | `GET /health` response | Last Movu health result only; it is status, not process liveness |
+
+The normal lift heartbeat (`lift-status-update`) and service health call never
+change the mission phase. A late heartbeat is a warning; a failed request is
+part of `CommOK` severity aggregation. `IntegrationHeartbeat` must continue
+even when the Movu service is unavailable.
+
 ## Production trigger and event model
 
 Production does not call the service directly from a PLC tag event. The PLC
@@ -511,24 +648,12 @@ movu.tests.run_tests.run_all_tests()
 
 `main()` is an alias for the combined suite.
 
-## Not implemented yet
+## Deployment-readiness TODO
 
-The following handoff capabilities are not represented by the current runtime
-code:
-
-- Per-channel request records and priority arbitration.
-- One HTTP request in flight per channel.
-- Retry and exponential backoff.
-- `CommOK`/severity aggregation.
-- Mission leg and handshake state machines.
-- Poll scheduling and load clamping.
-- Stale-data gating.
-- Event posting, alarms, and journal ring.
-- Redundancy/reload behavior.
-- Zone pallet-record writes and integration heartbeats.
-
-These need orchestration/timer/tag-change layers before the adapter can be
-considered a full Movu integration worker.
+The route adapters and bench event layer are not a production release. Track
+completed foundations, remaining implementation, commissioning, validation,
+and release gates in
+[deployment-readiness-todo.md](./deployment-readiness-todo.md).
 
 ## Production trigger sources
 

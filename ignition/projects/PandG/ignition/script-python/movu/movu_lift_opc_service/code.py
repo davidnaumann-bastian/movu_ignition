@@ -1,3 +1,5 @@
+"""Translate between the Movu lift API and the Ignition tag model."""
+
 import system.tag
 
 
@@ -40,6 +42,7 @@ class MovuLiftOpcService(object):
 		plc_tag_root=None,
 		packed_position_outputs=None
 	):
+		"""Configure tag roots, channel state, and the HTTP client."""
 		self.client = client
 		self.area = area
 		self.channel = channel
@@ -62,6 +65,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _path(self, path, tag_root=None):
+		"""Build a provider-qualified tag path beneath a configured root."""
 		return '[{0}]{1}/{2}'.format(
 			self.tag_provider,
 			tag_root or self.tag_root,
@@ -69,6 +73,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _area_path(self, member_path=''):
+		"""Build a path beneath the service's internal area root."""
 		return self._path(
 			'{0}{1}'.format(
 				self.area,
@@ -77,6 +82,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _channel_path(self, member_path=''):
+		"""Build a path beneath the service's channel root."""
 		return self._path(
 			'{0}{1}'.format(
 				self.channel,
@@ -85,6 +91,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _plc_area_path(self, member_path=''):
+		"""Build a path beneath the PLC-facing area root."""
 		return self._path(
 			'{0}{1}'.format(
 				self.area,
@@ -94,6 +101,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _read_paths(self, paths):
+		"""Read tags and reject any paths with bad quality."""
 		qualified_values = system.tag.readBlocking(paths)
 		bad_paths = []
 		values = {}
@@ -106,6 +114,7 @@ class MovuLiftOpcService(object):
 		return values
 
 	def _write_paths(self, paths, values):
+		"""Write tags and reject any paths with bad quality."""
 		qualities = system.tag.writeBlocking(paths, values)
 		bad_paths = []
 		for path, quality in zip(paths, qualities):
@@ -115,6 +124,7 @@ class MovuLiftOpcService(object):
 			raise IOError('Unable to write Movu OPC tags: ' + ', '.join(bad_paths))
 
 	def _read_members(self, base_path, members):
+		"""Read named members beneath a tag base path."""
 		paths = [
 			base_path.rstrip('/ ') + '/' + member
 			for member in members
@@ -126,6 +136,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _write_members(self, base_path, members, values):
+		"""Write named members beneath a tag base path."""
 		paths = [
 			base_path.rstrip('/ ') + '/' + member
 			for member in members
@@ -133,19 +144,23 @@ class MovuLiftOpcService(object):
 		self._write_paths(paths, [values[member] for member in members])
 
 	def _position_input_name(self, position_index):
+		"""Return the PLC input structure name for a position."""
 		return 'Pos{0}'.format(position_index)
 
 	def _position_disabled_name(self, position_index, source):
+		"""Return the per-position disabled output member name."""
 		if source in ('lift', 'zone'):
 			return 'Pos_Disabled{0}'.format(position_index)
 		return 'Disabled{0}'.format(position_index)
 
 	def _packed_position_member(self, source):
+		"""Return the packed disabled output member name."""
 		if source in ('lift', 'zone'):
 			return 'Pos_Disabled'
 		return 'Disabled'
 
 	def _write_position_disabled(self, output_root, source, position_index, value):
+		"""Write one position's disabled state in packed or separate form."""
 		if not self.packed_position_outputs:
 			member = self._position_disabled_name(position_index, source)
 			self._write_members(
@@ -165,9 +180,11 @@ class MovuLiftOpcService(object):
 		)
 
 	def _is_success(self, response):
+		"""Return whether a response has a successful HTTP status."""
 		return 200 <= response.getStatusCode() < 300
 
 	def _require_response_data(self, response, members):
+		"""Return successful JSON response data containing required members."""
 		if not self._is_success(response):
 			return None
 		if not isinstance(response.data, dict):
@@ -181,6 +198,7 @@ class MovuLiftOpcService(object):
 		return response.data
 
 	def _write_refusal(self, response):
+		"""Translate an HTTP 422 refusal into PLC output members."""
 		if response.getStatusCode() != 422:
 			return
 		if not isinstance(response.data, dict):
@@ -199,6 +217,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def _write_mission(self, response):
+		"""Store mission response data or publish a refusal."""
 		data = self._require_response_data(response, [
 			'missionId',
 			'destination',
@@ -225,17 +244,20 @@ class MovuLiftOpcService(object):
 		)
 
 	def _checkpoint_context(self):
+		"""Read the mission identifier and destination for a checkpoint."""
 		return self._read_members(
 			self._area_path('Mission'),
 			['MissionId', 'Destination']
 		)
 
 	def _checkpoint_error(self, prefix, failure, error):
+		"""Convert a PLC failure flag into a checkpoint result."""
 		if not failure:
 			return ('Success', None, None)
 		return ('Failure', '9053', error or prefix + ': PLC reported failure')
 
 	def lift_status_update(self):
+		"""Read lift status tags and publish them to the Movu API."""
 		values = self._read_members(
 			self._plc_area_path('LiftIN'),
 			['LiftStatus', 'EStopPulled', 'AlarmActive']
@@ -253,6 +275,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def lift_health(self):
+		"""Publish API health to internal and PLC-facing health tags."""
 		response = self.client.lift_health()
 		healthy = self._is_success(response)
 		self._write_members(
@@ -268,6 +291,7 @@ class MovuLiftOpcService(object):
 		return response
 
 	def lift_pickup(self):
+		"""Request a pickup and store the assigned mission."""
 		response = self.client.lift_pickup(
 			barcode='',
 			lift_identifier=self.lift_identifier
@@ -282,6 +306,7 @@ class MovuLiftOpcService(object):
 		return response
 
 	def lift_delivery(self):
+		"""Request delivery of the barcode present at the lift."""
 		lift_in = self._read_members(
 			self._plc_area_path('LiftIN'),
 			['LoadBarcode']
@@ -307,6 +332,7 @@ class MovuLiftOpcService(object):
 		error_code=None,
 		error_message=None
 	):
+		"""Report validation for the currently stored mission."""
 		mission = self._checkpoint_context()
 		return self.client.mission_validation(
 			result=result,
@@ -322,6 +348,7 @@ class MovuLiftOpcService(object):
 		error_code=None,
 		error_message=None
 	):
+		"""Report lift movement using PLC failure details when present."""
 		lift_in = self._read_members(
 			self._plc_area_path('LiftIN'),
 			['MovedToPosition_Failure', 'MovedToPosition_Error']
@@ -349,6 +376,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def mission_result(self, error_code=None, error_message=None):
+		"""Report a mission result using the first active PLC failure."""
 		lift_in = self._read_members(
 			self._plc_area_path('LiftIN'),
 			[
@@ -404,6 +432,7 @@ class MovuLiftOpcService(object):
 		)
 
 	def lift_load_moved(self):
+		"""Report the current load's movement from PLC tags."""
 		values = self._read_members(
 			self._plc_area_path('LiftIN'),
 			[
@@ -428,6 +457,7 @@ class MovuLiftOpcService(object):
 		zone=None,
 		current_status=None
 	):
+		"""Report a position status and apply the service's reply."""
 		if source == 'lift':
 			base_path = self._plc_area_path(
 				'LiftIN/{0}'.format(
@@ -496,6 +526,7 @@ class MovuLiftOpcService(object):
 		return response
 
 	def position_state_changed(self, position, position_index, direction):
+		"""Report whether a position is enabled after combining PLC disables."""
 		pos_dir = self._plc_area_path(
 			'LiftIN/{0}/PosDir'.format(
 				self._position_input_name(position_index)

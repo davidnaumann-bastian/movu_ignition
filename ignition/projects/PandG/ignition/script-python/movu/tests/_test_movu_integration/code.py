@@ -1,3 +1,5 @@
+"""Integration tests for the Movu HTTP and PLC-facing services."""
+
 import unittest
 
 import system.tag
@@ -7,7 +9,10 @@ from movu.movu_lift_opc_service import MovuLiftOpcService
 
 
 class MovuMockoonIntegrationTests(unittest.TestCase):
+	"""Exercise Movu operations against the local Mockoon service."""
+
 	def setUp(self):
+		"""Configure the client and initialize PLC input tags."""
 		self.client = MovuLiftClient(
 			base_url='http://localhost:3006',
 			lift_identifier='WH1INBLFT001'
@@ -60,6 +65,7 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 		])
 
 	def _write(self, paths, values):
+		"""Write integration-test tags and assert every write is healthy."""
 		qualities = system.tag.writeBlocking(paths, values)
 		bad_paths = [
 			path
@@ -69,6 +75,7 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 		self.assertEqual([], bad_paths)
 
 	def _assert_success(self, response):
+		"""Assert that an HTTP response has a successful status."""
 		self.assertTrue(
 			200 <= response.getStatusCode() < 300,
 			'HTTP {0}: {1}'.format(
@@ -78,6 +85,7 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 		)
 
 	def test_gateway_to_mockoon_happy_path(self):
+		"""Verify the end-to-end gateway-to-Mockoon happy path."""
 		self._assert_success(self.service.lift_health())
 		self._assert_success(self.service.lift_status_update())
 		self._assert_success(self.service.lift_pickup())
@@ -118,6 +126,7 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 		self.assertEqual('PALLET-1', values[6])
 
 	def test_http_routes_are_reachable(self):
+		"""Verify each configured Movu lift route accepts a request."""
 		self._assert_success(
 			self.client.lift_moved(
 				result='Success',
@@ -168,7 +177,10 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 
 
 class MovuLivePlcIntegrationTests(unittest.TestCase):
+	"""Verify connectivity to tags supplied by the real PLC."""
+
 	def test_pallet_track_is_readable_from_real_controller(self):
+		"""Verify core pallet-tracking tags can be read with good quality."""
 		paths = [
 			'[default]MovuOpc/Inbound/PalletTrack/Movu/OwnerPlc',
 			'[default]MovuOpc/Inbound/PalletTrack/Movu/XferSeq',

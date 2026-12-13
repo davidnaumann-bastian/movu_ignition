@@ -4,6 +4,7 @@
 
 - [Documentation index](./docs/README.md)
 - [Current architecture](./docs/architecture.md)
+- [Deployment-readiness TODO](./docs/deployment-readiness-todo.md)
 - [PLC and OPC setup](./docs/plc-opc-setup.md)
 
 ## Start the stack with Docker

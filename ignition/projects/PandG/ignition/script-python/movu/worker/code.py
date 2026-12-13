@@ -1,3 +1,5 @@
+"""Priority-based worker for Movu requests stored in Ignition tags."""
+
 import system.tag
 import system.util
 
@@ -20,6 +22,7 @@ LOGGER = system.util.getLogger('Movu.Worker')
 
 
 def _service():
+	"""Return the shared Movu OPC service, creating it on first use."""
 	globals_dict = system.util.getGlobals()
 	service = globals_dict.get('movu_channel_worker_service')
 	if service is None:
@@ -39,6 +42,7 @@ def _service():
 
 
 def _read_requests():
+	"""Read all configured request slots into dispatch-ready records."""
 	paths = []
 	for requester in REQUESTERS:
 		base = REQUEST_ROOT + '/' + requester
@@ -67,6 +71,7 @@ def _read_requests():
 
 
 def _dispatch(resource, service):
+	"""Dispatch a resource name to the corresponding OPC service operation."""
 	if resource == 'health':
 		return service.lift_health()
 	if resource == 'lift-status-update':
@@ -87,6 +92,7 @@ def _dispatch(resource, service):
 
 
 def _publish(requester, status, state, reply):
+	"""Publish a worker response and clear the request bit."""
 	base = REQUEST_ROOT + '/' + requester
 	paths = [
 		base + '/HttpStatus',
@@ -111,6 +117,7 @@ def _publish(requester, status, state, reply):
 
 
 def _after_success(resource):
+	"""Raise follow-up work required after a successful operation."""
 	if resource in ('lift-pickup', 'lift-delivery'):
 		from movu.event_runtime import raise_request
 		raise_request(
@@ -121,6 +128,7 @@ def _after_success(resource):
 
 
 def run(_=None):
+	"""Process the highest-priority eligible request, if one exists."""
 	eligible = [
 		record
 		for record in _read_requests()

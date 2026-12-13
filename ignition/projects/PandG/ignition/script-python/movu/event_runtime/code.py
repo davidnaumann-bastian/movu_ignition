@@ -1,3 +1,5 @@
+"""Helpers that raise and gate asynchronous Movu worker requests."""
+
 import system.tag
 
 
@@ -6,6 +8,7 @@ PLC_ROOT = '[default]MovuOpc/Inbound/LiftIN'
 
 
 def raise_request(requester, resource, priority):
+	"""Raise an idle worker request with the supplied routing metadata."""
 	base = REQUEST_ROOT + '/' + requester
 	paths = [
 		base + '/Resource',
@@ -29,6 +32,7 @@ def raise_request(requester, resource, priority):
 
 
 def request_is_idle(requester):
+	"""Return whether a request slot is not active."""
 	paths = [
 		REQUEST_ROOT + '/' + requester + '/Req',
 		REQUEST_ROOT + '/' + requester + '/State'
@@ -41,6 +45,7 @@ def request_is_idle(requester):
 
 
 def pickup_gate_holds():
+	"""Return whether the PLC and mission state permit automatic pickup."""
 	paths = [
 		PLC_ROOT + '/AutoMode',
 		PLC_ROOT + '/ManualMode',
@@ -66,15 +71,18 @@ def pickup_gate_holds():
 
 
 def status_due(_):
+	"""Schedule a status request when its worker slot is idle."""
 	if request_is_idle('Status'):
 		raise_request('Status', 'lift-status-update', 2)
 
 
 def health_due(_):
+	"""Schedule a health request when its worker slot is idle."""
 	if request_is_idle('Health'):
 		raise_request('Health', 'health', 3)
 
 
 def pickup_poll_due(_):
+	"""Schedule a pickup request when polling is gated and the slot is idle."""
 	if request_is_idle('Pickup') and pickup_gate_holds():
 		raise_request('Pickup', 'lift-pickup', 4)

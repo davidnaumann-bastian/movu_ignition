@@ -1,10 +1,15 @@
+"""Unit tests for Movu lift API request mapping."""
+
 import unittest
 
 from movu.movu_lift_client import MovuLiftClient
 
 
 class MovuLiftClientUnitTests(unittest.TestCase):
+	"""Verify that client methods construct the expected HTTP payloads."""
+
 	def setUp(self):
+		"""Create a client configured for isolated request capture."""
 		self.client = MovuLiftClient(
 			base_url='http://unit-test.invalid',
 			tag_provider='default',
@@ -13,9 +18,11 @@ class MovuLiftClientUnitTests(unittest.TestCase):
 		)
 
 	def test_request_bodies_are_fully_mapped(self):
+		"""Verify all public route helpers map arguments into API bodies."""
 		requests = []
 
 		def capture_request(method, path, body=None, query=None):
+			"""Capture a request and return its body to the caller."""
 			requests.append((method, path, body, query))
 			return body
 

@@ -1,64 +1,87 @@
+"""Unit tests for PLC-to-Movu service translations."""
+
 import unittest
 
 from movu.movu_lift_opc_service import MovuLiftOpcService
 
 
 class Response:
+	"""Minimal successful or failed response used by test doubles."""
+
 	def __init__(self, status_code, data):
+		"""Store the response status and decoded body."""
 		self.status_code = status_code
 		self.data = data
 
 	def getStatusCode(self):
+		"""Return the configured response status."""
 		return self.status_code
 
 
 class FakeLiftClient:
+	"""Record service calls and return queued test responses."""
+
 	tag_provider = 'default'
 	lift_identifier = 'WH1INBLFT001'
 
 	def __init__(self):
+		"""Initialize call history and the response queue."""
 		self.calls = []
 		self.responses = []
 
 	def _call(self, route, **kwargs):
+		"""Record a route call and consume the next queued response."""
 		self.calls.append((route, kwargs))
 		if self.responses:
 			return self.responses.pop(0)
 		return Response(400, None)
 
 	def lift_status_update(self, **kwargs):
+		"""Record a lift-status request."""
 		return self._call('lift-status-update', **kwargs)
 
 	def lift_health(self):
+		"""Record a health request."""
 		return self._call('health')
 
 	def lift_pickup(self, **kwargs):
+		"""Record a pickup request."""
 		return self._call('lift-pickup', **kwargs)
 
 	def lift_delivery(self, **kwargs):
+		"""Record a delivery request."""
 		return self._call('lift-delivery', **kwargs)
 
 	def mission_validation(self, **kwargs):
+		"""Record a mission-validation request."""
 		return self._call('mission-validation', **kwargs)
 
 	def lift_moved(self, **kwargs):
+		"""Record a lift-moved request."""
 		return self._call('lift-moved', **kwargs)
 
 	def mission_result(self, **kwargs):
+		"""Record a mission-result request."""
 		return self._call('mission-result', **kwargs)
 
 	def lift_load_moved(self, **kwargs):
+		"""Record a load-moved request."""
 		return self._call('lift-load-moved', **kwargs)
 
 	def position_status(self, **kwargs):
+		"""Record a position-status request."""
 		return self._call('position-status', **kwargs)
 
 	def position_state_changed(self, **kwargs):
+		"""Record a position-state-change request."""
 		return self._call('position-state-changed', **kwargs)
 
 
 class FakeOpcService(MovuLiftOpcService):
+	"""OPC service backed by dictionaries instead of Ignition tags."""
+
 	def __init__(self, client, values):
+		"""Configure in-memory tag values and capture writes."""
 		MovuLiftOpcService.__init__(
 			self,
 			client,
@@ -69,14 +92,19 @@ class FakeOpcService(MovuLiftOpcService):
 		self.writes = []
 
 	def _read_paths(self, paths):
+		"""Return configured values for the requested paths."""
 		return dict((path, self.values[path]) for path in paths)
 
 	def _write_paths(self, paths, values):
+		"""Capture tag writes for later assertions."""
 		self.writes.extend(zip(paths, values))
 
 
 class MovuLiftOpcUnitTests(unittest.TestCase):
+	"""Verify Movu service translation and tag update behavior."""
+
 	def setUp(self):
+		"""Create an in-memory PLC model and Movu service."""
 		self.client = FakeLiftClient()
 		self.values = {
 			'[default]Movu/Inbound/LiftIN/LoadBarcode': 'PALLET-1',
@@ -102,6 +130,7 @@ class MovuLiftOpcUnitTests(unittest.TestCase):
 		self.service = FakeOpcService(self.client, self.values)
 
 	def test_plc_inputs_are_used_to_build_requests(self):
+		"""Verify API calls derive their data from PLC tag members."""
 		self.service.lift_status_update()
 		self.service.lift_delivery()
 		self.service.lift_moved()
@@ -133,6 +162,7 @@ class MovuLiftOpcUnitTests(unittest.TestCase):
 		self.assertFalse(self.client.calls[4][1]['enabled'])
 
 	def test_pickup_mission_is_stored_as_internal_state(self):
+		"""Verify pickup responses update internal mission state."""
 		self.client.responses.append(Response(200, {
 			'missionId': 1600000000000001,
 			'destination': 'WH1INBLPD001003006',
@@ -156,6 +186,7 @@ class MovuLiftOpcUnitTests(unittest.TestCase):
 		)
 
 	def test_health_and_position_replies_only_write_output_members(self):
+		"""Verify response fields update only output and service tags."""
 		self.client.responses.extend([
 			Response(200, {
 				'apiStatus': 'Healthy',
@@ -186,6 +217,7 @@ class MovuLiftOpcUnitTests(unittest.TestCase):
 		)
 
 	def test_packed_position_disable_preserves_other_bits(self):
+		"""Verify updating one packed position leaves other bits intact."""
 		self.values[
 			'[default]Movu/Inbound/LiftOUT/Pos_Disabled'
 		] = 0b001
