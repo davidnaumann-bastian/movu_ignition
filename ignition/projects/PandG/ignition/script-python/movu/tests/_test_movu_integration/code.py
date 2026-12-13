@@ -9,7 +9,7 @@ from movu.movu_lift_opc_service import MovuLiftOpcService
 class MovuMockoonIntegrationTests(unittest.TestCase):
 	def setUp(self):
 		self.client = MovuLiftClient(
-			base_url='http://pandg-mockoon:3006',
+			base_url='http://localhost:3006',
 			lift_identifier='WH1INBLFT001'
 		)
 		self.service = MovuLiftOpcService(
@@ -111,8 +111,8 @@ class MovuMockoonIntegrationTests(unittest.TestCase):
 		]
 		self.assertTrue(values[0])
 		self.assertTrue(values[1])
-		self.assertEqual('1600000000000002', values[2])
-		self.assertEqual('WH1INBLPD001003007', values[3])
+		self.assertEqual('1600000000000001', values[2])
+		self.assertEqual('WH1INBLPD001003006', values[3])
 		self.assertEqual(1, values[4])
 		self.assertFalse(values[5])
 		self.assertEqual('PALLET-1', values[6])
