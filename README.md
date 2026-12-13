@@ -96,3 +96,16 @@ docker compose restart pandg-mockoon
 ```
 
 If any test fails, the runner raises an `AssertionError`.
+
+## PLC OPC setup
+
+For a real controller connection, import:
+
+1. [udts/movu_opc_udt.json](./udts/movu_opc_udt.json)
+2. [udts/movu_opc_instances.json](./udts/movu_opc_instances.json)
+
+The OPC exports are parameterized by the Ignition Logix device and controller
+tag names. Follow [the PLC and OPC setup guide](./docs/plc-opc-setup.md) to
+import the handoff `.L5X` files, create controller-scope tags, wire the
+one-writer contract, and commission the connection. The guide also documents
+the Logix custom-string and packed `BOOL[32]` driver caveats.

@@ -1,0 +1,93 @@
+{
+  "name": "MovuOpc",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Inbound",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "LiftIN",
+          "tagType": "UdtInstance",
+          "typeId": "MovuOpc/MovuOpc_LiftIN",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "MovuPLC"
+            },
+            "TagName": {
+              "dataType": "String",
+              "value": "Movu_LiftIN"
+            }
+          }
+        },
+        {
+          "name": "LiftOUT",
+          "tagType": "UdtInstance",
+          "typeId": "MovuOpc/MovuOpc_LiftOUT",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "MovuPLC"
+            },
+            "TagName": {
+              "dataType": "String",
+              "value": "Movu_LiftOUT"
+            }
+          }
+        },
+        {
+          "name": "NonLiftIN",
+          "tagType": "UdtInstance",
+          "typeId": "MovuOpc/MovuOpc_NonLiftIN",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "MovuPLC"
+            },
+            "TagName": {
+              "dataType": "String",
+              "value": "Movu_NonLiftIN"
+            }
+          }
+        },
+        {
+          "name": "NonLiftOUT",
+          "tagType": "UdtInstance",
+          "typeId": "MovuOpc/MovuOpc_NonLiftOUT",
+          "parameters": {
+            "Device": {
+              "dataType": "String",
+              "value": "MovuPLC"
+            },
+            "TagName": {
+              "dataType": "String",
+              "value": "Movu_NonLiftOUT"
+            }
+          }
+        },
+        {
+          "name": "Zone",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "name": "Conv01",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_Zone",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "Conv01_MovuIO"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
