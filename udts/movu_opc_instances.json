@@ -1,0 +1,136 @@
+{
+  "tags": [
+    {
+      "name": "MovuOpc",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Inbound",
+          "tagType": "Folder",
+          "tags": [
+            {
+              "name": "LiftIN",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_LiftIN",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "Movu_LiftIN"
+                },
+                "MemberSeparator": {
+                  "dataType": "String",
+                  "value": "."
+                }
+              }
+            },
+            {
+              "name": "LiftOUT",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_LiftOUT",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "Movu_LiftOUT"
+                },
+                "MemberSeparator": {
+                  "dataType": "String",
+                  "value": "."
+                }
+              }
+            },
+            {
+              "name": "NonLiftIN",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_NonLiftIN",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "Movu_NonLiftIN"
+                },
+                "MemberSeparator": {
+                  "dataType": "String",
+                  "value": "."
+                }
+              }
+            },
+            {
+              "name": "NonLiftOUT",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_NonLiftOUT",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "Movu_NonLiftOUT"
+                },
+                "MemberSeparator": {
+                  "dataType": "String",
+                  "value": "."
+                }
+              }
+            },
+            {
+              "name": "Zone",
+              "tagType": "Folder",
+              "tags": [
+                {
+                  "name": "Conv01",
+                  "tagType": "UdtInstance",
+                  "typeId": "MovuOpc/MovuOpc_Zone",
+                  "parameters": {
+                    "Device": {
+                      "dataType": "String",
+                      "value": "MovuPLC"
+                    },
+                    "TagName": {
+                      "dataType": "String",
+                      "value": "Conv01_MovuIO"
+                    },
+                    "MemberSeparator": {
+                      "dataType": "String",
+                      "value": "."
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "PalletTrack",
+              "tagType": "UdtInstance",
+              "typeId": "MovuOpc/MovuOpc_PalletTrack",
+              "parameters": {
+                "Device": {
+                  "dataType": "String",
+                  "value": "MovuPLC"
+                },
+                "TagName": {
+                  "dataType": "String",
+                  "value": "PalletTrack"
+                },
+                "MemberSeparator": {
+                  "dataType": "String",
+                  "value": "."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

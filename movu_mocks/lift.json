@@ -341,7 +341,7 @@
       "responses": [
         {
           "uuid": "2ece3061-2206-4ed2-a93f-76d6c754455d",
-          "body": "{\n  \"apiStatus\": \"{{oneOf 'Unhealthy' 'Degraded' 'Healthy'}}\",\n  \"healthChecks\": [\n    {\n      \"name\": \"exampleName\",\n      \"status\": \"{{oneOf 'Unhealthy' 'Degraded' 'Healthy'}}\"\n    }\n  ]\n}",
+          "body": "{\n  \"apiStatus\": \"Healthy\",\n  \"healthChecks\": [\n    {\n      \"name\": \"mock-lift-api\",\n      \"status\": \"Healthy\"\n    }\n  ]\n}",
           "latency": 0,
           "statusCode": 200,
           "label": "OK",
@@ -749,7 +749,7 @@
       "responses": [
         {
           "uuid": "4ba842f3-d298-417a-8f2c-97ed0a53e04c",
-          "body": "{\n  \"missionId\": {{faker 'number.int' max=99999}},\n  \"destination\": \"exampleDestination\",\n  \"intendedDelivery\": \"exampleIntendedDelivery\",\n  \"handlingType\": \"{{oneOf 'Pallet' 'Shuttle' 'LoadedShuttle'}}\"\n}",
+          "body": "{\n  \"missionId\": 1600000000000001,\n  \"destination\": \"WH1INBLPD001003006\",\n  \"intendedDelivery\": \"WH1INBLPD001003006\",\n  \"handlingType\": \"Pallet\"\n}",
           "latency": 0,
           "statusCode": 200,
           "label": "OK",
@@ -857,7 +857,7 @@
       "responses": [
         {
           "uuid": "7ced13d1-85d4-43d1-ba7e-778a13e0b94b",
-          "body": "{\n  \"missionId\": {{faker 'number.int' max=99999}},\n  \"destination\": \"exampleDestination\",\n  \"intendedDelivery\": \"exampleIntendedDelivery\",\n  \"handlingType\": \"{{oneOf 'Pallet' 'Shuttle' 'LoadedShuttle'}}\"\n}",
+          "body": "{\n  \"missionId\": 1600000000000002,\n  \"destination\": \"WH1INBLPD001003007\",\n  \"intendedDelivery\": \"WH1INBLPD001003007\",\n  \"handlingType\": \"Pallet\"\n}",
           "latency": 0,
           "statusCode": 200,
           "label": "OK",
@@ -1073,7 +1073,7 @@
       "responses": [
         {
           "uuid": "ed384dc0-9ab0-41cd-9104-cf8ace6a33fa",
-          "body": "{\n  \"disabled\": {{faker 'datatype.boolean'}},\n  \"barcode\": \"exampleBarcode\"\n}",
+          "body": "{\n  \"disabled\": false,\n  \"barcode\": \"PALLET-1\"\n}",
           "latency": 0,
           "statusCode": 200,
           "label": "OK",

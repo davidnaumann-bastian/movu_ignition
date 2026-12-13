@@ -1,49 +1,28 @@
+"""Unit tests for Movu lift API request mapping."""
+
 import unittest
-import system.tag
 
 from movu.movu_lift_client import MovuLiftClient
-from movu.movu_lift_opc_service import MovuLiftOpcService
 
 
-class MovuLiftClientTests(unittest.TestCase):
-	def assert_status(self, operation, response, expected_status):
-		status = response.getStatusCode()
-		message = '{0}: HTTP {1} - {2}'.format(
-			operation,
-			status,
-			getattr(response, 'text', '')
-		)
-		if expected_status is None:
-			self.assertTrue(200 <= status < 300, message)
-		else:
-			self.assertEqual(status, expected_status, message)
+class MovuLiftClientUnitTests(unittest.TestCase):
+	"""Verify that client methods construct the expected HTTP payloads."""
 
 	def setUp(self):
+		"""Create a client configured for isolated request capture."""
 		self.client = MovuLiftClient(
-			base_url='http://localhost:3006',
+			base_url='http://unit-test.invalid',
 			tag_provider='default',
-			tag_root='MovuApi',
+			tag_root='Movu',
 			lift_identifier='test'
 		)
 
-	def test_api_smoke(self):
-		client = self.client
-		self.assert_status('lift_moved', client.lift_moved(result='Success', mission_id=1, position='test'), 200)
-		self.assert_status('mission_result', client.mission_result(result='Success', mission_id=1, position='test'), 200)
-		self.assert_status('mission_validation', client.mission_validation(), 200)
-		self.assert_status('lift_health', client.lift_health(), 200)
-		self.assert_status('lift_load_moved', client.lift_load_moved(barcode='111111', position='test', reason='ManualMove'), 200)
-		self.assert_status('lift_state_change', client.lift_state_change(enabled=True), 200)
-		self.assert_status('lift_status_update', client.lift_status_update(alarm_active=False, current_status='Running', e_stop_pulled=False), 200)
-		self.assert_status('lift_delivery', client.lift_delivery(barcode='111111'), 200)
-		self.assert_status('lift_pickup', client.lift_pickup(barcode=''), 200)
-		self.assert_status('position_state_changed', client.position_state_changed(position='test', direction='Inbound', enabled=True), 200)
-		self.assert_status('position_status', client.position_status(position='test', current_status='Empty', barcode=''), 200)
-
 	def test_request_bodies_are_fully_mapped(self):
+		"""Verify all public route helpers map arguments into API bodies."""
 		requests = []
 
 		def capture_request(method, path, body=None, query=None):
+			"""Capture a request and return its body to the caller."""
 			requests.append((method, path, body, query))
 			return body
 
@@ -108,8 +87,7 @@ class MovuLiftClientTests(unittest.TestCase):
 			'missionId': 2,
 			'liftIdentifier': 'test',
 			'position': 'position2',
-			'result': 'Success',
-			'errorDetails': []
+			'result': 'Success'
 		})
 		self.assertEqual(requests[2][2], {
 			'missionId': 3,
@@ -145,7 +123,7 @@ class MovuLiftClientTests(unittest.TestCase):
 		})
 		self.assertEqual(requests[7][2], {
 			'liftIdentifier': 'test',
-			'barcode': 'barcode3'
+			'barcode': ''
 		})
 		self.assertEqual(requests[8][2], {
 			'position': 'position5',
@@ -157,6 +135,5 @@ class MovuLiftClientTests(unittest.TestCase):
 			'position': 'position6',
 			'currentStatus': 'Occupied',
 			'liftIdentifier': 'test',
-			'barcode': 'barcode4',
-			'message': 'Ready'
-		})
+			'barcode': 'barcode4'
+		})

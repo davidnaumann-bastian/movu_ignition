@@ -1,0 +1,98 @@
+{
+ "components": {
+  "aois": {
+   "AOI_PalletCnvrZone": "3.2"
+  },
+  "modified_site_type": "UDT_PalletTrack_DATA + Movu",
+  "udts": [
+   "UDT_Movu_LiftIN",
+   "UDT_Movu_LiftOUT",
+   "UDT_Movu_PosIN",
+   "UDT_Movu_PosDir",
+   "UDT_Movu_PosXfer",
+   "UDT_Movu_NonLiftIN",
+   "UDT_Movu_NonLiftOUT",
+   "UDT_PalletCnvrZone_Movu",
+   "UDT_PalletCnvrZone_MovuCNV",
+   "UDT_PalletCnvrZone_MovuMOV",
+   "UDT_Movu_PalletSvc",
+   "UDT_Movu_PalletCall",
+   "UDT_Movu_PalletRef",
+   "UDT_Movu_CNV_To_MOV",
+   "UDT_Movu_MOV_To_CNV",
+   "UDT_Movu_AOR_To_MOV",
+   "UDT_Movu_MOV_To_AOR"
+  ]
+ },
+ "design": "PLC integration package",
+ "direction_form": "routine",
+ "files": {
+  "IMPORT_README.md": "68024bee4ddfc711d24bf2547d05476a0e531879fe49f3f74968428c4cde27ce",
+  "components/AOI_PalletCnvrZone_AOI.L5X": "f23fd8ca23f3f43afd78469df68c07af78f8e702d614351dd509983d03eb546a",
+  "components/UDT_Movu_AOR_To_MOV.L5X": "f4e00ad9f3ad6876884cbf833152d35ab18e30e3662b270aa7ceab21756b6ef8",
+  "components/UDT_Movu_CNV_To_MOV.L5X": "6eb18b648ad399c05ce59034c53f2ef8d0babd1c4facf27db306f4fbb99ed760",
+  "components/UDT_Movu_LiftIN.L5X": "0e7426254d6964528ac6db1e0e31291b1e96ca95fba996ea25a0f87cbfd01844",
+  "components/UDT_Movu_LiftOUT.L5X": "ad1e3c9e4df95320fb4ff5dd31e693e8a3f650273588b7c7e0da2d0cfb7d53c3",
+  "components/UDT_Movu_MOV_To_AOR.L5X": "26c565cbba1f0c1f92d24460e4eb1a8ee76a0243b8d632e06981f179d7a8d985",
+  "components/UDT_Movu_MOV_To_CNV.L5X": "98746c832a2586e34b406ffee08ec3a2f5cdaed2eaab317ff863fc6303e54194",
+  "components/UDT_Movu_NonLiftIN.L5X": "94930caf535ba0d8c3cd1e39e6c74e674ba9e57186b013223527e5ac8be0e1b0",
+  "components/UDT_Movu_NonLiftOUT.L5X": "064df0d5c7acc59a6ad2073be3fb11ba2580b8ba644d97257f9771a5e118fc6e",
+  "components/UDT_Movu_PalletCall.L5X": "19d883966e01ce89ed08a5ebd028db6b14f89de9382e9176d5fdc01ce09a5532",
+  "components/UDT_Movu_PalletRef.L5X": "5d4ef69dd262dda132894859c1ca1e0d9e785e370fcc091cc47d9ffe4d3890b6",
+  "components/UDT_Movu_PalletSvc.L5X": "f849e052fabac00efdc62ef132719050bc7dbb7bea7502d4e376530a76350aa9",
+  "components/UDT_Movu_PosDir.L5X": "72467de8a1c665c518629d94025e577f12f9d5e24e2edab5e140042191200766",
+  "components/UDT_Movu_PosIN.L5X": "50451e40ed87d9c9ff315177adf740bd86aa773a8bc456378892d15d038324c3",
+  "components/UDT_Movu_PosXfer.L5X": "031903b6005e0e92dbd92f40996fad1b7b5cee5a56c1b37f3e561729a903ecf1",
+  "components/UDT_PalletCnvrZone_Movu.L5X": "2a753dd9166ce11635e9f56d7ab08bee607f653c5624d84b4bf891230027c85f",
+  "components/UDT_PalletCnvrZone_MovuCNV.L5X": "124124b6059bfb9b97ba918c14f8b12e71ee4b6b4057f99cfa9b6c24ac7438e7",
+  "components/UDT_PalletCnvrZone_MovuMOV.L5X": "498b46324f98b8a2cc00c64b5d9e398f19e1da373f72d7ce83dd5c1fac521ebe",
+  "components/UDT_PalletTrack_DATA.L5X": "64a0e3618f4c0a6ebb4d63826a736a30c37952ded321c8d199e33440baa33ccf",
+  "programs/MovuExample_Lift.L5X": "73c25114b27c058638a3b241c0cb16e0e597d76fc4610466a909c5799749957b",
+  "programs/MovuExample_NonLift.L5X": "0fd598e9312fca0dcf91c994caf85bf8b2ff4045cfe8863ad84ac6bbafb87218"
+ },
+ "generator": "04-Generators-and-Tooling/plcpackgen.py",
+ "generator_sha256": {
+  "04-Generators-and-Tooling/movugen.py": "35140812cf9e8c7582aee384a4ca3ea59ed2b7b9e839f0d368222b3da97bda74",
+  "04-Generators-and-Tooling/plcpack_wording.py": "28055c7b3a713e6e22ab9d23cd2f40c2b7a8ed82f96a61ae6a14c856e1df49e5",
+  "04-Generators-and-Tooling/plcpackgen.py": "4b2d24f09a99a40aadef61758e46c571ae9335bcfdf0ccf1ec01431b6bc48303"
+ },
+ "library_origin_types": [
+  "STR0003",
+  "STR0020",
+  "STR0024",
+  "STR0064",
+  "STR0128",
+  "STR0256",
+  "UDT_Time_Stamp"
+ ],
+ "package_renames": [
+  [
+   "UDT_Movu_LiftOUT",
+   "Out_Reserved_10",
+   "IntegrationHeartbeat"
+  ],
+  [
+   "UDT_Movu_NonLiftOUT",
+   "Out_Reserved_00",
+   "CommOK"
+  ],
+  [
+   "UDT_Movu_NonLiftOUT",
+   "Out_Reserved_01",
+   "ServiceHealthy"
+  ],
+  [
+   "UDT_Movu_NonLiftOUT",
+   "Out_Reserved_02",
+   "IntegrationHeartbeat"
+  ]
+ ],
+ "source_commit": "ce521a086f95a468450d19748a09a2eeb1a9ff0f",
+ "source_tree_dirty": true,
+ "target": {
+  "SoftwareRevision": "38.02",
+  "controller": "5069-L320ERS2",
+  "firmware": "38.11",
+  "text": "5069-L320ERS2, controller rev 38.11, SoftwareRevision 38.02"
+ }
+}

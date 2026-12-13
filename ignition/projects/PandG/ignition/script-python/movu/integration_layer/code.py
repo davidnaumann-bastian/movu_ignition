@@ -1,48 +1,21 @@
-import time
+"""Compatibility facade for Movu integration consumers."""
+
 
 class IntegrationLayer:
-	def __init__(self, client):
-		self.opc_client = opc_client
-		self.mission_id = ""
-	
-	def _on_idle_empty_and_ready_for_pickup():
-		self.opc_client.lift_pickup()
-	
-	def _moved():
-		self.opc_client.lift_moved()
-	
-	def _load_received():
-		self.opc_client.mission_result()
+	"""Expose the mission operations supported by the configured OPC client."""
 
-""" Examples for later use if needed:
-def lift_pickup(self, tag_path):
-	values = self._read_values(tag_path, [
-		'LiftIdentifier',
-		'Barcode'
-	])
-	status_code = 0
-	while status_code != 200:
-		try:
-			response = self.client.lift_pickup(
-				barcode=values['Barcode'],
-				lift_identifier=values['LiftIdentifier']
-			)
-			status_code = response.status_code
-		except:
-			status_code = 500
-		time.sleep(1000)
-	self.client.mission_validation(
-		result="0",
-		mission_id=response["missionId"],
-		position=response['destination'],
-		error_code="",
-		lift_identifier=values['LiftIdentifier']
-	)	
-	self._write_response(response, tag_path, [
-		('missionId', 'MissionId', False, True),
-		('destination', 'Destination', False, True),
-		('intendedDelivery', 'IntendedDelivery', False, True),
-		('handlingType', 'HandlingType', False, True)
-	])
-	return response
-"""
+	def __init__(self, opc_client):
+		"""Store the OPC service used to execute Movu operations."""
+		self.opc_client = opc_client
+
+	def lift_pickup(self):
+		"""Request and process a lift pickup."""
+		return self.opc_client.lift_pickup()
+
+	def lift_moved(self):
+		"""Report that the lift has completed its movement."""
+		return self.opc_client.lift_moved()
+
+	def mission_result(self):
+		"""Report the final mission result."""
+		return self.opc_client.mission_result()
